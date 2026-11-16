@@ -108,28 +108,6 @@ export const WATCH_MODELS: WatchModel[] = [
     sortOrder: 6,
   },
   {
-    id: "watch-s11-42mm-gps",
-    name: "Apple Watch Series 11 42mm GPS",
-    series: "Series 11",
-    caseSize: "42mm",
-    connectivity: "GPS",
-    basePrice: 1100000,
-    maxDeduction: 300000,
-    batteryServiceFee: 70000,
-    sortOrder: 7,
-  },
-  {
-    id: "watch-s11-46mm-gps",
-    name: "Apple Watch Series 11 46mm GPS",
-    series: "Series 11",
-    caseSize: "46mm",
-    connectivity: "GPS",
-    basePrice: 1200000,
-    maxDeduction: 300000,
-    batteryServiceFee: 70000,
-    sortOrder: 8,
-  },
-  {
     id: "watch-ultra-49mm-cellular",
     name: "Apple Watch Ultra 49mm Cellular",
     series: "Ultra",
@@ -138,7 +116,7 @@ export const WATCH_MODELS: WatchModel[] = [
     basePrice: 1050000,
     maxDeduction: 300000,
     batteryServiceFee: 70000,
-    sortOrder: 9,
+    sortOrder: 7,
   },
   {
     id: "watch-ultra2-49mm-cellular",
@@ -149,7 +127,7 @@ export const WATCH_MODELS: WatchModel[] = [
     basePrice: 1600000,
     maxDeduction: 300000,
     batteryServiceFee: 70000,
-    sortOrder: 10,
+    sortOrder: 8,
   },
 ];
 

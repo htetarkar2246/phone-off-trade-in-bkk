@@ -47,7 +47,6 @@ export type ChipsetCategory =
   | 'M4'
   | 'M4 Pro'
   | 'M4 Max'
-  | 'M5'
   | 'Intel'
   | 'Other';
 

@@ -40,9 +40,6 @@ const CHIPSET_TILES: ChipsetItem[] = [
   { id: "M4 Pro", label: "M4 Pro", badgeLabel: "M4 PRO", gradient: "from-cyan-950 via-blue-950 to-black" },
   { id: "M4 Max", label: "M4 Max", badgeLabel: "M4 MAX", gradient: "from-purple-950 via-violet-950 to-black" },
 
-  // M5 Generation
-  { id: "M5", label: "M5", badgeLabel: "M5", gradient: "from-emerald-950 via-teal-950 to-black" },
-
   // Intel & Other
   { id: "Intel", label: "Intel", badgeLabel: "Intel", gradient: "from-blue-600 to-blue-800", isSpecial: "intel" },
   { id: "Other", label: "Other", badgeLabel: "?", gradient: "from-zinc-500 to-zinc-700", isSpecial: "other" },

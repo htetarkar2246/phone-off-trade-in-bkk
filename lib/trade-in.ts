@@ -70,22 +70,22 @@ export function formatMmk(amount: number): string {
 }
 
 export const TRADE_UP_MODELS: TradeUpModel[] = [
-  { id: "new-18-pm-2tb", label: "iPhone 18 Pro Max 2TB", priceMmk: 14485000 },
-  { id: "new-18-p-2tb", label: "iPhone 18 Pro 2TB", priceMmk: 13985000 },
-  { id: "new-18-pm-1tb", label: "iPhone 18 Pro Max 1TB", priceMmk: 11485000 },
-  { id: "new-18-p-1tb", label: "iPhone 18 Pro 1TB", priceMmk: 10885000 },
-  { id: "new-18-pm-512", label: "iPhone 18 Pro Max 512GB", priceMmk: 9385000 },
-  { id: "new-18-p-512", label: "iPhone 18 Pro 512GB", priceMmk: 8885000 },
-  { id: "new-18-pm-256", label: "iPhone 18 Pro Max 256GB", priceMmk: 8285000 },
-  { id: "new-18-p-256", label: "iPhone 18 Pro 256GB", priceMmk: 7785000 },
-  { id: "new-17-pm-512", label: "iPhone 17 Pro Max 512GB", priceMmk: 7450000 },
-  { id: "new-17-pm-256", label: "iPhone 17 Pro Max 256GB", priceMmk: 6650000 },
-  { id: "new-17-p-256", label: "iPhone 17 Pro 256GB", priceMmk: 6150000 },
-  { id: "new-17-256", label: "iPhone 17 256GB", priceMmk: 4850000 },
-  { id: "new-17-128", label: "iPhone 17 128GB", priceMmk: 4350000 },
+  { id: "new-16-pm-1tb", label: "iPhone 16 Pro Max 1TB", priceMmk: 6850000 },
+  { id: "new-16-pm-512", label: "iPhone 16 Pro Max 512GB", priceMmk: 6150000 },
   { id: "new-16-pm-256", label: "iPhone 16 Pro Max 256GB", priceMmk: 5450000 },
+  { id: "new-16-p-1tb", label: "iPhone 16 Pro 1TB", priceMmk: 6250000 },
+  { id: "new-16-p-512", label: "iPhone 16 Pro 512GB", priceMmk: 5550000 },
   { id: "new-16-p-256", label: "iPhone 16 Pro 256GB", priceMmk: 4950000 },
+  { id: "new-16-p-128", label: "iPhone 16 Pro 128GB", priceMmk: 4450000 },
+  { id: "new-16-plus-512", label: "iPhone 16 Plus 512GB", priceMmk: 4850000 },
+  { id: "new-16-plus-256", label: "iPhone 16 Plus 256GB", priceMmk: 4350000 },
+  { id: "new-16-plus-128", label: "iPhone 16 Plus 128GB", priceMmk: 3950000 },
+  { id: "new-16-512", label: "iPhone 16 512GB", priceMmk: 4450000 },
+  { id: "new-16-256", label: "iPhone 16 256GB", priceMmk: 4050000 },
   { id: "new-16-128", label: "iPhone 16 128GB", priceMmk: 3650000 },
+  { id: "new-15-pm-256", label: "iPhone 15 Pro Max 256GB", priceMmk: 4450000 },
+  { id: "new-15-p-128", label: "iPhone 15 Pro 128GB", priceMmk: 3750000 },
+  { id: "new-15-128", label: "iPhone 15 128GB", priceMmk: 2950000 },
 ];
 
 export const DEVICE_FUNCTION_CHECKS = [
@@ -180,16 +180,6 @@ export const IPHONE_MODELS: IPhoneModel[] = [
   { id: "iphone-16-pro-max-256", label: "iPhone 16 Pro Max 256GB", series: "iPhone 16 Pro Max", storage: "256GB", baseValue: 5150000 },
   { id: "iphone-16-pro-max-512", label: "iPhone 16 Pro Max 512GB", series: "iPhone 16 Pro Max", storage: "512GB", baseValue: 5500000 },
   { id: "iphone-16-pro-max-1tb", label: "iPhone 16 Pro Max 1TB", series: "iPhone 16 Pro Max", storage: "1TB", baseValue: 5850000 },
-
-  // iPhone 17 series
-  { id: "iphone-17-128", label: "iPhone 17 128GB", series: "iPhone 17", storage: "128GB", baseValue: 4100000 },
-  { id: "iphone-17-256", label: "iPhone 17 256GB", series: "iPhone 17", storage: "256GB", baseValue: 4400000 },
-  { id: "iphone-17-512", label: "iPhone 17 512GB", series: "iPhone 17", storage: "512GB", baseValue: 4700000 },
-  { id: "iphone-17-pro-256", label: "iPhone 17 Pro 256GB", series: "iPhone 17 Pro", storage: "256GB", baseValue: 5300000 },
-  { id: "iphone-17-pro-512", label: "iPhone 17 Pro 512GB", series: "iPhone 17 Pro", storage: "512GB", baseValue: 5650000 },
-  { id: "iphone-17-pro-max-256", label: "iPhone 17 Pro Max 256GB", series: "iPhone 17 Pro Max", storage: "256GB", baseValue: 5800000 },
-  { id: "iphone-17-pro-max-512", label: "iPhone 17 Pro Max 512GB", series: "iPhone 17 Pro Max", storage: "512GB", baseValue: 6200000 },
-  { id: "iphone-17-pro-max-1tb", label: "iPhone 17 Pro Max 1TB", series: "iPhone 17 Pro Max", storage: "1TB", baseValue: 6600000 },
 ];
 
 export const CEIR_QUESTION: ConditionQuestion = {
