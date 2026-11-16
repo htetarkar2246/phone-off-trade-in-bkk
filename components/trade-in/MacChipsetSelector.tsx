@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import type { ChipsetCategory } from "@/lib/mac-data";
 
 interface MacChipsetSelectorProps {
@@ -15,53 +16,56 @@ interface ChipsetItem {
   isSpecial?: "intel" | "other";
 }
 
-const CHIPSET_LIST: ChipsetItem[] = [
-  // M1 Series
-  { id: "M1", label: "M1", badgeLabel: "M1", gradient: "from-[#18181b] to-[#27272a]" },
-  { id: "M1 Pro", label: "M1 Pro", badgeLabel: "M1 PRO", gradient: "from-[#0284c7] via-[#1e1b4b] to-[#0f172a]" },
-  { id: "M1 Max", label: "M1 Max", badgeLabel: "M1 MAX", gradient: "from-[#7c3aed] via-[#1e1b4b] to-[#0f172a]" },
-  { id: "M1 Ultra", label: "M1 Ultra", badgeLabel: "M1 ULTRA", gradient: "from-[#dc2626] via-[#1e1b4b] to-[#0f172a]" },
+const CHIPSET_TILES: ChipsetItem[] = [
+  // M1 Family
+  { id: "M1", label: "M1", badgeLabel: "M1", gradient: "from-zinc-900 to-black" },
+  { id: "M1 Pro", label: "M1 Pro", badgeLabel: "M1 PRO", gradient: "from-blue-900 via-indigo-900 to-black" },
+  { id: "M1 Max", label: "M1 Max", badgeLabel: "M1 MAX", gradient: "from-purple-900 via-violet-900 to-black" },
+  { id: "M1 Ultra", label: "M1 Ultra", badgeLabel: "M1 ULTRA", gradient: "from-orange-950 via-amber-900 to-black" },
 
-  // M2 Series
-  { id: "M2", label: "M2", badgeLabel: "M2", gradient: "from-[#18181b] to-[#27272a]" },
-  { id: "M2 Pro", label: "M2 Pro", badgeLabel: "M2 PRO", gradient: "from-[#0284c7] via-[#1e1b4b] to-[#0f172a]" },
-  { id: "M2 Max", label: "M2 Max", badgeLabel: "M2 MAX", gradient: "from-[#7c3aed] via-[#1e1b4b] to-[#0f172a]" },
-  { id: "M2 Ultra", label: "M2 Ultra", badgeLabel: "M2 ULTRA", gradient: "from-[#dc2626] via-[#1e1b4b] to-[#0f172a]" },
+  // M2 Family
+  { id: "M2", label: "M2", badgeLabel: "M2", gradient: "from-zinc-900 to-black" },
+  { id: "M2 Pro", label: "M2 Pro", badgeLabel: "M2 PRO", gradient: "from-blue-900 via-indigo-900 to-black" },
+  { id: "M2 Max", label: "M2 Max", badgeLabel: "M2 MAX", gradient: "from-purple-900 via-violet-900 to-black" },
+  { id: "M2 Ultra", label: "M2 Ultra", badgeLabel: "M2 ULTRA", gradient: "from-orange-950 via-amber-900 to-black" },
 
-  // M3 Series
-  { id: "M3", label: "M3", badgeLabel: "M3", gradient: "from-[#0284c7] via-[#0369a1] to-[#075985]" },
-  { id: "M3 Pro", label: "M3 Pro", badgeLabel: "M3 PRO", gradient: "from-[#2563eb] via-[#1e40af] to-[#1e1b4b]" },
-  { id: "M3 Max", label: "M3 Max", badgeLabel: "M3 MAX", gradient: "from-[#9333ea] via-[#6b21a8] to-[#1e1b4b]" },
-  { id: "M3 Ultra", label: "M3 Ultra", badgeLabel: "M3 ULTRA", gradient: "from-[#e11d48] via-[#9f1239] to-[#1e1b4b]" },
+  // M3 Family
+  { id: "M3", label: "M3", badgeLabel: "M3", gradient: "from-zinc-900 via-cyan-950 to-black" },
+  { id: "M3 Pro", label: "M3 Pro", badgeLabel: "M3 PRO", gradient: "from-blue-900 via-sky-950 to-black" },
+  { id: "M3 Max", label: "M3 Max", badgeLabel: "M3 MAX", gradient: "from-purple-900 via-fuchsia-950 to-black" },
+  { id: "M3 Ultra", label: "M3 Ultra", badgeLabel: "M3 ULTRA", gradient: "from-indigo-950 via-purple-950 to-black" },
 
-  // M4 / M5 Series
-  { id: "M4", label: "M4", badgeLabel: "M4", gradient: "from-[#059669] via-[#0284c7] to-[#1e1b4b]" },
-  { id: "M4 Pro", label: "M4 Pro", badgeLabel: "M4 PRO", gradient: "from-[#0284c7] via-[#3b82f6] to-[#1e1b4b]" },
-  { id: "M4 Max", label: "M4 Max", badgeLabel: "M4 MAX", gradient: "from-[#a855f7] via-[#7c3aed] to-[#1e1b4b]" },
-  { id: "M5", label: "M5", badgeLabel: "M5", gradient: "from-[#10b981] via-[#06b6d4] to-[#1e1b4b]" },
+  // M4 Family
+  { id: "M4", label: "M4", badgeLabel: "M4", gradient: "from-teal-950 via-emerald-950 to-black" },
+  { id: "M4 Pro", label: "M4 Pro", badgeLabel: "M4 PRO", gradient: "from-cyan-950 via-blue-950 to-black" },
+  { id: "M4 Max", label: "M4 Max", badgeLabel: "M4 MAX", gradient: "from-purple-950 via-violet-950 to-black" },
+
+  // M5 Generation
+  { id: "M5", label: "M5", badgeLabel: "M5", gradient: "from-emerald-950 via-teal-950 to-black" },
 
   // Intel & Other
-  { id: "Intel", label: "Intel", badgeLabel: "intel", gradient: "", isSpecial: "intel" },
-  { id: "Other", label: "Other", badgeLabel: "Other", gradient: "", isSpecial: "other" },
+  { id: "Intel", label: "Intel", badgeLabel: "Intel", gradient: "from-blue-600 to-blue-800", isSpecial: "intel" },
+  { id: "Other", label: "Other", badgeLabel: "?", gradient: "from-zinc-500 to-zinc-700", isSpecial: "other" },
 ];
 
 export function MacChipsetSelector({
   selectedChipset,
   onSelectChipset,
 }: MacChipsetSelectorProps) {
-  return (
-    <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-8">
-      <div className="text-center">
-        <h2 className="font-display text-xl font-bold text-[#111827] sm:text-2xl">
-          Select Chipset
-        </h2>
-        <p className="mt-1 text-xs text-[#6b7280] sm:text-sm">
-          Choose your MacBook&apos;s processor to see available models
-        </p>
-      </div>
+  const tiles = useMemo(() => CHIPSET_TILES, []);
 
-      <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
-        {CHIPSET_LIST.map((item) => {
+  return (
+    <div>
+      <h2 className="font-display text-center text-[18px] font-bold text-[#111827] sm:text-[20px]">
+        Select Processor Chipset
+      </h2>
+      <p className="mt-1 text-center text-xs text-[#6b7280] sm:text-[13.5px]">
+        Choose your MacBook&apos;s processor to see available models
+      </p>
+
+      {/* Grid of Chipset Tiles */}
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3.5">
+        {tiles.map((item) => {
           const isSelected = selectedChipset === item.id;
 
           if (item.isSpecial === "other") {
@@ -70,32 +74,33 @@ export function MacChipsetSelector({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectChipset(item.id)}
-                className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center transition cursor-pointer ${
+                className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition cursor-pointer ${
                   isSelected
-                    ? "border-[#4c1d95] bg-[#faf5ff] shadow-sm"
-                    : "border-[#d1d5db] bg-white hover:border-[#9ca3af] hover:bg-gray-50/60"
+                    ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
+                    : "border-dashed border-[#d1d5db] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
                 }`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-100 text-gray-500">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                    <line x1="12" y1="17" x2="12.01" y2="17" />
-                  </svg>
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+                    isSelected
+                      ? "border-white/20 bg-white/10 text-white"
+                      : "border-[#e5e7eb] bg-[#f9fafb] text-[#6b7280]"
+                  }`}
+                >
+                  <span className="text-sm font-bold">?</span>
                 </div>
-                <span className="mt-2.5 text-xs font-bold text-[#111827]">
+                <span
+                  className={`mt-2.5 text-xs font-bold ${
+                    isSelected ? "text-white" : "text-[#111827]"
+                  }`}
+                >
                   Other
                 </span>
-                <span className="text-[10.5px] text-[#9ca3af]">
+                <span
+                  className={`text-[10.5px] ${
+                    isSelected ? "text-white/80" : "text-[#9ca3af]"
+                  }`}
+                >
                   Can&apos;t find yours?
                 </span>
               </button>
@@ -110,14 +115,18 @@ export function MacChipsetSelector({
                 onClick={() => onSelectChipset(item.id)}
                 className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition cursor-pointer ${
                   isSelected
-                    ? "border-[#4c1d95] bg-[#faf5ff] ring-2 ring-[#4c1d95]/20 shadow-sm"
-                    : "border-[#e5e7eb] bg-white hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]/40 shadow-xs"
+                    ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
+                    : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
                 }`}
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0071c5] text-white shadow-xs">
                   <span className="text-xs font-black tracking-tight">intel</span>
                 </div>
-                <span className="mt-2.5 text-xs font-bold text-[#111827]">
+                <span
+                  className={`mt-2.5 text-xs font-bold ${
+                    isSelected ? "text-white" : "text-[#111827]"
+                  }`}
+                >
                   Intel
                 </span>
               </button>
@@ -131,8 +140,8 @@ export function MacChipsetSelector({
               onClick={() => onSelectChipset(item.id)}
               className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition cursor-pointer ${
                 isSelected
-                  ? "border-[#4c1d95] bg-[#faf5ff] ring-2 ring-[#4c1d95]/20 shadow-sm"
-                  : "border-[#e5e7eb] bg-white hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]/40 shadow-xs"
+                  ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
+                  : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
               }`}
             >
               {/* Apple Silicon Chip Icon badge */}
@@ -152,7 +161,11 @@ export function MacChipsetSelector({
                   </span>
                 </div>
               </div>
-              <span className="mt-2.5 text-xs font-bold text-[#111827]">
+              <span
+                className={`mt-2.5 text-xs font-bold ${
+                  isSelected ? "text-white" : "text-[#111827]"
+                }`}
+              >
                 {item.label}
               </span>
             </button>
@@ -162,4 +175,3 @@ export function MacChipsetSelector({
     </div>
   );
 }
-

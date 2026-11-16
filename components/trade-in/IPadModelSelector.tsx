@@ -7,7 +7,7 @@ interface IPadModelSelectorProps {
   models: IPadModel[];
   searchQuery: string;
   selectedModelId: string | null;
-  onSearchChange: (query: string) => void;
+  onSearchChange: (q: string) => void;
   onSelectModel: (model: IPadModel) => void;
   onResetSearch: () => void;
 }
@@ -24,38 +24,24 @@ export function IPadModelSelector({
 
   const filteredModels = useMemo(() => {
     if (!normalizedQuery) return models;
-    return models.filter((m) =>
-      m.label.toLowerCase().includes(normalizedQuery)
-    );
+    return models.filter((item) => {
+      return (
+        item.label.toLowerCase().includes(normalizedQuery) ||
+        item.modelName.toLowerCase().includes(normalizedQuery) ||
+        item.storage.toLowerCase().includes(normalizedQuery) ||
+        item.connectivity.toLowerCase().includes(normalizedQuery)
+      );
+    });
   }, [models, normalizedQuery]);
 
   return (
-    <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-8">
-      {/* Icon & Title */}
-      <div className="flex flex-col items-center text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-xs">
-          <svg
-            className="h-6 w-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect width="18" height="20" x="3" y="2" rx="2" />
-            <line x1="12" x2="12.01" y1="18" y2="18" />
-          </svg>
-        </div>
-
-        <h2 className="font-display mt-3.5 text-lg font-bold text-[#111827] sm:text-xl">
-          Select Your iPad Model
-        </h2>
-        <p className="mt-1 text-xs text-[#6b7280] sm:text-[13.5px]">
-          Choose your iPad model to get an accurate trade-in estimate
-        </p>
-      </div>
+    <div>
+      <h2 className="font-display text-center text-[18px] font-bold text-[#111827] sm:text-[20px]">
+        Select iPad Model
+      </h2>
+      <p className="mt-1 text-center text-xs text-[#6b7280] sm:text-[13.5px]">
+        Choose your iPad model to get an accurate trade-in estimate
+      </p>
 
       {/* Search Input */}
       <div className="relative mt-5 sm:mt-6">
@@ -99,28 +85,15 @@ export function IPadModelSelector({
         <span>
           Showing {filteredModels.length} of {models.length} iPad models
         </span>
-        <button
-          type="button"
-          onClick={onResetSearch}
-          className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#5b21b6] hover:underline"
-        >
-          <svg
-            className="h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={onResetSearch}
+            className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#5b21b6] hover:underline"
           >
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          <span>Refresh</span>
-        </button>
+            Reset search
+          </button>
+        )}
       </div>
 
       {/* Model Grid */}
@@ -168,4 +141,3 @@ export function IPadModelSelector({
     </div>
   );
 }
-

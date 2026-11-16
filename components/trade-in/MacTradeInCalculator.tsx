@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   calculateMacEstimate,
+  getFirstMissingMacConditionId,
   isMacConditionComplete,
   MAC_MODELS,
   type ChipsetCategory,
@@ -16,20 +17,18 @@ import { MacChipsetSelector } from "./MacChipsetSelector";
 import { MacConditionAssessor } from "./MacConditionAssessor";
 import { MacEstimateSummary } from "./MacEstimateSummary";
 import { MacModelSelector } from "./MacModelSelector";
-import { MacStepper, type MacStep } from "./MacStepper";
+import { MacStepper } from "./MacStepper";
 import { MacTermsAndConditions } from "./MacTermsAndConditions";
 
 export function MacTradeInCalculator() {
-  const [step, setStep] = useState<MacStep>(1);
-  const [selectedChipset, setSelectedChipset] =
-    useState<ChipsetCategory | null>(null);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [selectedChipset, setSelectedChipset] = useState<ChipsetCategory>("M1");
   const [selectedModel, setSelectedModel] = useState<MacModel | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [conditionAnswers, setConditionAnswers] =
-    useState<MacConditionAnswers>({
-      batteryCycles: 100,
-    });
+  const [conditionAnswers, setConditionAnswers] = useState<MacConditionAnswers>({
+    batteryCycles: 200,
+  });
   const [showValidationErrors, setShowValidationErrors] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const canProceedFromStep1 = selectedChipset !== null;
   const canProceedFromStep2 = selectedModel !== null;
@@ -43,33 +42,6 @@ export function MacTradeInCalculator() {
       ...prev,
       [key]: val,
     }));
-  }
-
-  function getFirstMissingConditionId(): string | null {
-    const requiredKeys: Array<keyof MacConditionAnswers> = [
-      "unauthorizedRepair",
-      "lcdScreen",
-      "lcdAssembly",
-      "trackpad",
-      "palmrest",
-      "keyboard",
-      "bodyAssembly",
-      "batteryCycles",
-      "originalBox",
-      "originalAdapter",
-      "originalCable",
-    ];
-
-    for (const key of requiredKeys) {
-      if (key === "batteryCycles") {
-        if (typeof conditionAnswers.batteryCycles !== "number") {
-          return "mac-q-batteryCycles";
-        }
-      } else if (!conditionAnswers[key]) {
-        return `mac-q-${key}`;
-      }
-    }
-    return null;
   }
 
   function handleBack() {
@@ -100,15 +72,15 @@ export function MacTradeInCalculator() {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setShowValidationErrors(true);
-        const firstMissing = getFirstMissingConditionId();
+        const firstMissing = getFirstMissingMacConditionId(conditionAnswers);
         if (firstMissing) {
-          const el = document.getElementById(firstMissing);
+          const el = document.getElementById(`mac-question-${firstMissing}`);
           if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
-            const focusTarget = el.querySelector<HTMLElement>(
+            const button = el.querySelector<HTMLElement>(
               "button, input, [tabindex]:not([tabindex='-1'])"
             );
-            focusTarget?.focus({ preventScroll: true });
+            button?.focus({ preventScroll: true });
           }
         }
       }
@@ -119,11 +91,11 @@ export function MacTradeInCalculator() {
 
   function handleStartOver() {
     setStep(1);
-    setSelectedChipset(null);
+    setSelectedChipset("M1");
     setSelectedModel(null);
-    setSearchQuery("");
-    setConditionAnswers({ batteryCycles: 100 });
+    setConditionAnswers({ batteryCycles: 200 });
     setShowValidationErrors(false);
+    setSearchQuery("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -170,7 +142,7 @@ export function MacTradeInCalculator() {
         {step === 1 && (
           <section
             aria-label="Select Mac processor chipset"
-            className="mt-4 w-full sm:mt-5"
+            className="mt-4 w-full rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mt-5 sm:px-8 sm:py-7"
           >
             <MacChipsetSelector
               selectedChipset={selectedChipset}
@@ -186,7 +158,10 @@ export function MacTradeInCalculator() {
 
         {/* Step 2: Select Model */}
         {step === 2 && (
-          <section aria-label="Select Mac model" className="mt-4 w-full sm:mt-5">
+          <section
+            aria-label="Select Mac model"
+            className="mt-4 w-full rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mt-5 sm:px-8 sm:py-7"
+          >
             <MacModelSelector
               models={MAC_MODELS}
               selectedChipset={selectedChipset}
@@ -199,7 +174,7 @@ export function MacTradeInCalculator() {
                 setStep(3);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              onBackToChipset={() => {
+              onBackToChipsets={() => {
                 setStep(1);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
@@ -236,70 +211,86 @@ export function MacTradeInCalculator() {
         )}
       </main>
 
-      {/* Sticky Bottom Footer */}
-      <footer className="sticky bottom-0 z-20 border-t border-[#f3f4f6] bg-white/95 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
-        <div className="mx-auto flex w-full max-w-[900px] items-center justify-between px-5 py-3.5 sm:px-6">
+      {/* Sticky Bottom Actions Bar */}
+      <footer className="sticky bottom-0 z-20 border-t border-[#f1f5f9] bg-white/95 px-5 py-3.5 backdrop-blur-md sm:px-8">
+        <div className="mx-auto flex w-full max-w-[900px] items-center justify-between">
           <button
             type="button"
             onClick={handleBack}
             disabled={step === 1}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-medium text-[#4b5563] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-45"
+            className={`inline-flex items-center gap-1.5 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-xs font-semibold sm:text-sm transition ${
+              step === 1
+                ? "cursor-not-allowed opacity-40 text-[#9ca3af]"
+                : "cursor-pointer text-[#374151] hover:bg-[#f9fafb] hover:border-[#d1d5db]"
+            }`}
           >
             <svg
               className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              viewBox="0 0 20 20"
+              fill="currentColor"
               aria-hidden="true"
             >
-              <path d="m12 19-7-7 7-7" />
-              <path d="M19 12H5" />
+              <path
+                fillRule="evenodd"
+                d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
+                clipRule="evenodd"
+              />
             </svg>
-            {step === 4 ? "Back to Condition" : "Back"}
+            <span>Back</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={
-              (step === 1 && !canProceedFromStep1) ||
-              (step === 2 && !canProceedFromStep2)
-            }
-            className={
-              step === 4
-                ? "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-gray-50"
-                : "inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45"
-            }
-          >
-            {step === 1
-              ? "Select Model"
-              : step === 2
-              ? "Continue to Condition"
-              : step === 3
-              ? "Get Estimate"
-              : "Start Over"}
-            {step !== 4 && (
+          {step === 4 ? (
+            <button
+              type="button"
+              onClick={handleStartOver}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-5 py-2 text-xs font-semibold text-white shadow-xs transition hover:from-[#3b0764] hover:to-[#6d28d9] sm:text-sm"
+            >
+              <span>Start Over</span>
               <svg
                 className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                viewBox="0 0 20 20"
+                fill="currentColor"
                 aria-hidden="true"
               >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
+                <path
+                  fillRule="evenodd"
+                  d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.75a.75.75 0 00-.75.75v4.482a.75.75 0 001.5 0v-2.186l.487.487a7 7 0 0011.83-3.151.75.75 0 00-1.505-.337zM4.688 8.576a5.5 5.5 0 019.201-2.466l.312.311h-2.433a.75.75 0 000 1.5h4.482a.75.75 0 00.75-.75V2.689a.75.75 0 00-1.5 0v2.186l-.487-.487A7 7 0 003.183 7.54a.75.75 0 001.505.337z"
+                  clipRule="evenodd"
+                />
               </svg>
-            )}
-          </button>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={
+                (step === 1 && !canProceedFromStep1) ||
+                (step === 2 && !canProceedFromStep2)
+              }
+              className={`inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-xs font-semibold text-white shadow-xs transition sm:text-sm ${
+                (step === 1 && !canProceedFromStep1) ||
+                (step === 2 && !canProceedFromStep2)
+                  ? "cursor-not-allowed bg-[#9ca3af] opacity-50"
+                  : "cursor-pointer bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] hover:from-[#3b0764] hover:to-[#6d28d9]"
+              }`}
+            >
+              <span>{step === 3 ? "Get Estimate" : "Next"}</span>
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+          )}
         </div>
       </footer>
     </div>
   );
 }
-

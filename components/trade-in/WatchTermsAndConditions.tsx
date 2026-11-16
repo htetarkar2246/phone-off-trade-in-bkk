@@ -88,9 +88,9 @@ export function WatchTermsAndConditions({
           <button
             type="button"
             onClick={handleOpen}
-            className="inline-flex items-center gap-2 rounded-full border border-[#e9d5ff] bg-white px-5 py-2 text-xs font-semibold text-[#1e293b] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-[#c084fc] hover:bg-[#faf5ff] focus:outline-none focus:ring-2 focus:ring-[#7c3aed] focus:ring-offset-2 sm:text-[13px]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e9d5ff] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] shadow-[0_1px_4px_rgba(124,58,237,0.08)] transition hover:border-[#c084fc] hover:bg-[#faf5ff]/60"
           >
-            <ScrollIcon className="h-4 w-4 text-[#7c3aed]" />
+            <ScrollIcon className="h-4 w-4 text-[#8b5cf6]" />
             <span>Terms and Conditions</span>
           </button>
         </div>
@@ -198,3 +198,4 @@ export function WatchTermsAndConditions({
     </>
   );
 }
+

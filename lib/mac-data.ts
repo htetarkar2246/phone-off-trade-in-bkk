@@ -173,6 +173,21 @@ export function isMacConditionComplete(answers: MacConditionAnswers): boolean {
   );
 }
 
+export function getFirstMissingMacConditionId(answers: MacConditionAnswers): string | null {
+  if (!answers.unauthorizedRepair) return "unauthorizedRepair";
+  if (!answers.lcdScreen) return "lcdScreen";
+  if (!answers.lcdAssembly) return "lcdAssembly";
+  if (!answers.trackpad) return "trackpad";
+  if (!answers.palmrest) return "palmrest";
+  if (!answers.keyboard) return "keyboard";
+  if (!answers.bodyAssembly) return "bodyAssembly";
+  if (typeof answers.batteryCycles !== 'number') return "batteryCycles";
+  if (!answers.originalBox) return "originalBox";
+  if (!answers.originalAdapter) return "originalAdapter";
+  if (!answers.originalCable) return "originalCable";
+  return null;
+}
+
 export const MAC_MODELS: MacModel[] = [
   {
     "id": "143",

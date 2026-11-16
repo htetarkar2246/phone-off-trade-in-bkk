@@ -148,7 +148,7 @@ export function IPadTradeInCalculator() {
         {step === 1 && (
           <section
             aria-label="Select iPad model"
-            className="mt-4 w-full sm:mt-5"
+            className="mt-4 w-full rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mt-5 sm:px-8 sm:py-7"
           >
             <IPadModelSelector
               models={IPAD_MODELS}
