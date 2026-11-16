@@ -97,3 +97,4 @@ export function IPadStepper({ currentStep, onStepSelect }: IPadStepperProps) {
     </div>
   );
 }
+

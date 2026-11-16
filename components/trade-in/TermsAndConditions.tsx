@@ -142,6 +142,17 @@ export function TermsAndConditions() {
                 </ul>
               </div>
             </div>
+
+            {/* Footer button */}
+            <div className="border-t border-[#f1f2f4] px-6 py-4">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#6d28d9] py-3 text-sm font-semibold text-white shadow-md transition hover:opacity-95"
+              >
+                I Understand (နားလည်ပါပြီ)
+              </button>
+            </div>
           </div>
         </div>
       )}

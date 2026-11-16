@@ -15,6 +15,7 @@ import { IPadConditionAssessor } from "./IPadConditionAssessor";
 import { IPadEstimateSummary } from "./IPadEstimateSummary";
 import { IPadModelSelector } from "./IPadModelSelector";
 import { IPadStepper } from "./IPadStepper";
+import { IPadTermsAndConditions } from "./IPadTermsAndConditions";
 
 export function IPadTradeInCalculator() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -139,6 +140,10 @@ export function IPadTradeInCalculator() {
           <IPadStepper currentStep={step} onStepSelect={setStep} />
         </div>
 
+        <div className="mt-4 w-full sm:mt-5">
+          <IPadTermsAndConditions />
+        </div>
+
         {/* Step 1: Select Model */}
         {step === 1 && (
           <section
@@ -243,3 +248,4 @@ export function IPadTradeInCalculator() {
     </div>
   );
 }
+

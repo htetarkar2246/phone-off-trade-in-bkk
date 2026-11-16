@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { IPadEstimate } from "@/lib/ipad-data";
 import { formatMmk } from "@/lib/trade-in";
-import { IPadRejectConditionsModal } from "./IPadRejectConditionsModal";
+import { IPadTermsAndConditions } from "./IPadTermsAndConditions";
 
 interface IPadEstimateSummaryProps {
   estimate: IPadEstimate;
@@ -306,10 +306,12 @@ export function IPadEstimateSummary({ estimate }: IPadEstimateSummaryProps) {
         </div>
       </div>
 
-      <IPadRejectConditionsModal
+      <IPadTermsAndConditions
         isOpen={rejectModalOpen}
         onClose={() => setRejectModalOpen(false)}
+        showTriggerButton={false}
       />
     </div>
   );
 }
+
