@@ -7,7 +7,8 @@ export function CategoryNav() {
   const pathname = usePathname();
   const isIpad = pathname.includes("ipad");
   const isMac = pathname.includes("mac");
-  const isIphone = !isIpad && !isMac;
+  const isWatch = pathname.includes("watch");
+  const isIphone = !isIpad && !isMac && !isWatch;
 
   return (
     <div className="flex justify-center">
@@ -17,7 +18,7 @@ export function CategoryNav() {
       >
         <Link
           href="/iphone-trade-in"
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
+          className={`flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
             isIphone
               ? "bg-white text-[#4c1d95] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
               : "text-[#6b7280] hover:text-[#111827]"
@@ -41,7 +42,7 @@ export function CategoryNav() {
 
         <Link
           href="/ipad-trade-in"
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
+          className={`flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
             isIpad
               ? "bg-white text-[#4c1d95] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
               : "text-[#6b7280] hover:text-[#111827]"
@@ -65,7 +66,7 @@ export function CategoryNav() {
 
         <Link
           href="/mac-trade-in"
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
+          className={`flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
             isMac
               ? "bg-white text-[#4c1d95] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
               : "text-[#6b7280] hover:text-[#111827]"
@@ -86,6 +87,31 @@ export function CategoryNav() {
             <line x1="12" x2="12" y1="17" y2="21" />
           </svg>
           <span>Mac</span>
+        </Link>
+
+        <Link
+          href="/watch-trade-in"
+          className={`flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-[13px] font-bold transition ${
+            isWatch
+              ? "bg-white text-[#4c1d95] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+              : "text-[#6b7280] hover:text-[#111827]"
+          }`}
+        >
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="12" height="14" x="6" y="5" rx="3" />
+            <path d="M9 5V2h6v3" />
+            <path d="M9 19v3h6v-3" />
+          </svg>
+          <span>Watch</span>
         </Link>
       </nav>
     </div>

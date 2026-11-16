@@ -98,3 +98,4 @@ export function MacStepper({ currentStep, onStepSelect }: MacStepperProps) {
     </nav>
   );
 }
+
