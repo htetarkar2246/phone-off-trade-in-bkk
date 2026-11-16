@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import type { MacConditionAnswers, MacEstimate } from "@/lib/mac-data";
 import { formatMmk } from "@/lib/trade-in";
-import { MacTermsAndConditions } from "./MacTermsAndConditions";
 
 interface MacEstimateSummaryProps {
   estimate: MacEstimate;
@@ -58,7 +56,6 @@ export function MacEstimateSummary({
   estimate,
   answers,
 }: MacEstimateSummaryProps) {
-  const [rejectModalOpen, setRejectModalOpen] = useState(false);
   const { model } = estimate;
   const cycles = answers.batteryCycles ?? 200;
   const hasBox = answers.originalBox === "yes";
@@ -67,29 +64,6 @@ export function MacEstimateSummary({
 
   return (
     <div className="space-y-5">
-      {/* Learn Trade-In Reject Conditions Banner */}
-      <button
-        type="button"
-        onClick={() => setRejectModalOpen(true)}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:opacity-95 sm:text-sm"
-      >
-        <svg
-          className="h-4 w-4 text-amber-400"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-          <line x1="12" y1="9" x2="12" y2="13" />
-          <line x1="12" y1="17" x2="12.01" y2="17" />
-        </svg>
-        <span>Learn Trade-In Reject Conditions</span>
-      </button>
-
       {/* Main Card: Trade-in Estimate */}
       <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-7">
         <div className="flex flex-col items-center text-center">
@@ -250,12 +224,6 @@ export function MacEstimateSummary({
           ))}
         </ul>
       </div>
-
-      <MacTermsAndConditions
-        isOpen={rejectModalOpen}
-        onClose={() => setRejectModalOpen(false)}
-        showTriggerButton={false}
-      />
     </div>
   );
 }
