@@ -14,7 +14,7 @@ import { CategoryNav } from "./CategoryNav";
 import { IPadConditionAssessor } from "./IPadConditionAssessor";
 import { IPadEstimateSummary } from "./IPadEstimateSummary";
 import { IPadModelSelector } from "./IPadModelSelector";
-import { IPadStepper } from "./IPadStepper";
+import { Stepper } from "./Stepper";
 import { IPadTermsAndConditions } from "./IPadTermsAndConditions";
 
 export function IPadTradeInCalculator() {
@@ -135,9 +135,9 @@ export function IPadTradeInCalculator() {
           </div>
         </header>
 
-        {/* Stepper with percentage progress bar */}
+        {/* Stepper with progress bar */}
         <div className="mt-6 w-full sm:mt-7">
-          <IPadStepper currentStep={step} onStepSelect={setStep} />
+          <Stepper currentStep={step} onStepSelect={setStep} />
         </div>
 
         <div className="mt-4 w-full sm:mt-5">
