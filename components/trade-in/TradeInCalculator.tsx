@@ -11,6 +11,7 @@ import {
   type ConditionQuestionId,
   type IPhoneModel,
 } from "@/lib/trade-in";
+import { CategoryNav } from "./CategoryNav";
 import { ConditionAssessor } from "./ConditionAssessor";
 import { EstimateSummary } from "./EstimateSummary";
 import { ModelSelector } from "./ModelSelector";
@@ -143,6 +144,10 @@ export function TradeInCalculator() {
           <p className="mt-1.5 text-[13px] text-[#6b7280] sm:mt-2 sm:text-[15px]">
             Get an instant estimate for your iPhone trade-in value
           </p>
+
+          <div className="mt-5">
+            <CategoryNav />
+          </div>
         </header>
 
         <div className="mt-6 w-full sm:mt-7">
