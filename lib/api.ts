@@ -221,15 +221,28 @@ export async function fetchMacModels(): Promise<ApiDeviceListResponse<MacModel>>
     }
 
     const mapped: MacModel[] = data.results.map((item: RawDeviceItem) => {
-      // Determine chip/processor
-      let chipset = item.chip || "M1";
-      if (!chipset && item.model_name) {
-        if (item.model_name.includes("M4")) chipset = "M4";
-        else if (item.model_name.includes("M3")) chipset = "M3";
-        else if (item.model_name.includes("M2")) chipset = "M2";
-        else if (item.model_name.includes("M1")) chipset = "M1";
-        else if (item.model_name.includes("Intel")) chipset = "Intel";
-      }
+      // Determine chip/processor accurately
+      let chipset = item.chip || "";
+      const textToSearch = `${item.model_name || ""} ${item.display_name || ""} ${item.specification_summary || ""}`;
+      
+      if (/m1\s*ultra/i.test(textToSearch)) chipset = "M1 Ultra";
+      else if (/m1\s*max/i.test(textToSearch)) chipset = "M1 Max";
+      else if (/m1\s*pro/i.test(textToSearch)) chipset = "M1 Pro";
+      else if (/\bm1\b/i.test(textToSearch)) chipset = "M1";
+      else if (/m2\s*ultra/i.test(textToSearch)) chipset = "M2 Ultra";
+      else if (/m2\s*max/i.test(textToSearch)) chipset = "M2 Max";
+      else if (/m2\s*pro/i.test(textToSearch)) chipset = "M2 Pro";
+      else if (/\bm2\b/i.test(textToSearch)) chipset = "M2";
+      else if (/m3\s*ultra/i.test(textToSearch)) chipset = "M3 Ultra";
+      else if (/m3\s*max/i.test(textToSearch)) chipset = "M3 Max";
+      else if (/m3\s*pro/i.test(textToSearch)) chipset = "M3 Pro";
+      else if (/\bm3\b/i.test(textToSearch)) chipset = "M3";
+      else if (/m4\s*max/i.test(textToSearch)) chipset = "M4 Max";
+      else if (/m4\s*pro/i.test(textToSearch)) chipset = "M4 Pro";
+      else if (/\bm4\b/i.test(textToSearch)) chipset = "M4";
+      else if (/\bm5\b/i.test(textToSearch)) chipset = "M5";
+      else if (/intel/i.test(textToSearch)) chipset = "Intel";
+      else if (!chipset) chipset = "M1";
 
       return {
         id: String(item.id),

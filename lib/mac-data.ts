@@ -47,6 +47,7 @@ export type ChipsetCategory =
   | 'M4'
   | 'M4 Pro'
   | 'M4 Max'
+  | 'M5'
   | 'Intel'
   | 'Other';
 
@@ -67,6 +68,7 @@ export interface MacConditionAnswers {
 export interface MacEstimate {
   model: MacModel;
   estimatedValue: number;
+  finalOffer?: number;
   basePrice: number;
   totalDeductions: number;
   isRejected: boolean;

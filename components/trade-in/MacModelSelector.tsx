@@ -35,9 +35,13 @@ export function MacModelSelector({
     // 1. Filter by selected chipset
     const byChipset = models.filter((m) => {
       if (selectedChipset === "Other") {
-        return m.chipset.toLowerCase().includes("intel") || m.chipset === "Other";
+        return (
+          m.chipset.toLowerCase().includes("intel") ||
+          m.chipset === "Other" ||
+          !m.chipset
+        );
       }
-      return m.chipset === selectedChipset;
+      return m.chipset.toLowerCase() === selectedChipset.toLowerCase();
     });
 
     // 2. Filter by search query
@@ -57,52 +61,77 @@ export function MacModelSelector({
   }, [models, selectedChipset, searchQuery]);
 
   return (
-    <div>
-      {/* Top back navigation + Chipset badge */}
-      <div className="flex items-center justify-between">
+    <div className="w-full">
+      {/* Back button */}
+      <div className="flex items-center">
         <button
           type="button"
           onClick={onBackToChipsets}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#5b21b6] hover:text-[#4c1d95] hover:underline"
+          className="inline-flex cursor-pointer items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#111827] hover:text-[#7c3aed] transition"
         >
           <svg
             className="h-4 w-4"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            <path
-              fillRule="evenodd"
-              d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
-              clipRule="evenodd"
-            />
+            <path d="m15 18-6-6 6-6" />
           </svg>
-          <span>Change Chipset</span>
+          <span>Back</span>
         </button>
-
-        <span className="inline-flex items-center rounded-full border border-[#e9d5ff] bg-[#faf5ff] px-2.5 py-0.5 text-xs font-bold text-[#6d28d9]">
-          {selectedChipset}
-        </span>
       </div>
 
-      <h2 className="font-display mt-4 text-center text-[18px] font-bold text-[#111827] sm:text-[20px]">
-        Select Your Mac Model
-      </h2>
-      <p className="mt-1 text-center text-xs text-[#6b7280] sm:text-[13.5px]">
-        Choose your exact Mac configuration to calculate the trade-in value
-      </p>
+      {/* Header */}
+      <div className="text-center">
+        <h2 className="font-display text-[22px] sm:text-[26px] font-bold text-[#111827]">
+          Select Model
+        </h2>
+        <p className="mt-1 text-xs sm:text-sm text-[#6b7280]">
+          Choose your exact MacBook model
+        </p>
+
+        {/* Selected Chipset Pill */}
+        <div className="mt-3 flex justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e9d5ff] bg-[#faf5ff] px-3 py-1 text-xs font-semibold text-[#7c3aed] shadow-xs">
+            <svg
+              className="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect width="16" height="16" x="4" y="4" rx="2" />
+              <rect width="6" height="6" x="9" y="9" rx="1" />
+              <path d="M15 2v2" />
+              <path d="M15 20v2" />
+              <path d="M2 15h2" />
+              <path d="M2 9h2" />
+              <path d="M20 15h2" />
+              <path d="M20 9h2" />
+              <path d="M9 2v2" />
+              <path d="M9 20v2" />
+            </svg>
+            <span>{selectedChipset} Chip Selected</span>
+          </span>
+        </div>
+      </div>
 
       {/* Loading state */}
       {isLoading ? (
-        <div className="py-12 text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#5b21b6] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+        <div className="py-16 text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#7c3aed] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
           <p className="mt-4 text-sm font-medium text-[#6b7280]">
             Connecting to API and loading models...
           </p>
         </div>
-      ) : apiError || models.length === 0 ? (
+      ) : apiError ? (
         /* Disconnected / No API / Empty state */
-        <div className="mt-5 rounded-2xl border border-red-200 bg-red-50/60 p-6 text-center sm:p-8">
+        <div className="mt-8 rounded-2xl border border-red-200 bg-red-50/60 p-6 text-center sm:p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
             <svg
               className="h-6 w-6"
@@ -152,10 +181,10 @@ export function MacModelSelector({
         </div>
       ) : (
         <>
-          {/* Search box */}
-          <div className="relative mt-5 sm:mt-6">
+          {/* Search box matching screenshot */}
+          <div className="relative mt-6">
             <label htmlFor={searchInputId} className="sr-only">
-              Search Mac models
+              Search by model number or specifications
             </label>
             <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#9ca3af]">
               <svg
@@ -178,8 +207,8 @@ export function MacModelSelector({
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search by model name, RAM, storage..."
-              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/15"
+              placeholder="Search by model number or specifications..."
+              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-3 pl-10 pr-10 text-xs sm:text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#7c3aed]/15"
             />
             {searchQuery && (
               <button
@@ -193,32 +222,16 @@ export function MacModelSelector({
             )}
           </div>
 
-          {/* Model Counter row */}
-          <div className="mt-3 flex items-center justify-between text-xs text-[#6b7280]">
-            <span>
-              Showing {filteredModels.length} models for {selectedChipset}
-            </span>
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange("")}
-                className="font-semibold text-[#5b21b6] hover:underline"
-              >
-                Reset search
-              </button>
-            )}
-          </div>
-
-          {/* Models Grid */}
+          {/* Models Grid - 2 columns exactly matching screenshot */}
           {filteredModels.length === 0 ? (
-            <div className="mt-6 rounded-xl border border-dashed border-[#e5e7eb] px-6 py-10 text-center">
+            <div className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] px-6 py-12 text-center">
               <p className="text-sm font-medium text-[#4b5563]">
-                No Mac models found matching &ldquo;{searchQuery}&rdquo;.
+                No MacBook models found matching &ldquo;{searchQuery}&rdquo;.
               </p>
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
-                className="mt-3 text-sm font-semibold text-[#5b21b6] hover:underline"
+                className="mt-3 text-xs sm:text-sm font-semibold text-[#7c3aed] hover:underline cursor-pointer"
               >
                 Reset search
               </button>
@@ -227,10 +240,14 @@ export function MacModelSelector({
             <div
               role="listbox"
               aria-label="Mac models"
-              className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+              className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 max-h-[560px] overflow-y-auto pr-1"
             >
               {filteredModels.map((item) => {
                 const isSelected = item.id === selectedModelId;
+
+                const storageDisplay = [item.memory, item.ssd]
+                  .filter(Boolean)
+                  .join(" · ") || item.ssd || "8GB · 256GB";
 
                 return (
                   <button
@@ -239,55 +256,88 @@ export function MacModelSelector({
                     role="option"
                     aria-selected={isSelected}
                     onClick={() => onSelectModel(item)}
-                    className={`cursor-pointer rounded-xl border p-4 text-left transition ${
+                    className={`cursor-pointer rounded-2xl border p-5 text-left transition bg-white ${
                       isSelected
-                        ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
-                        : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
+                        ? "border-2 border-[#64748b] shadow-md ring-1 ring-[#64748b]"
+                        : "border-[#e5e7eb] shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#7c3aed]/60 hover:shadow-xs"
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <p
-                          className={`text-sm font-bold truncate ${
-                            isSelected ? "text-white" : "text-[#111827]"
-                          }`}
+                    {/* DEVICE */}
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#6b7280] uppercase tracking-wider">
+                        <svg
+                          className="h-3.5 w-3.5 text-[#9ca3af]"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
-                          {item.deviceName}
-                        </p>
-                        <p
-                          className={`mt-1 text-xs truncate ${
-                            isSelected ? "text-purple-200" : "text-[#6b7280]"
-                          }`}
-                        >
-                          {item.processor || item.chipset}
-                        </p>
+                          <rect width="18" height="12" x="3" y="4" rx="2" />
+                          <line x1="2" x2="22" y1="20" y2="20" />
+                        </svg>
+                        <span>DEVICE</span>
                       </div>
-                      <span
-                        className={`inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : "bg-[#f3f4f6] text-[#4b5563]"
-                        }`}
-                      >
-                        {item.ssd || item.memory || item.chipset}
-                      </span>
+                      <p className="mt-1 text-sm sm:text-[14.5px] font-bold text-[#111827]">
+                        {item.deviceName}
+                      </p>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t pt-2.5 text-[11px]">
-                      <span
-                        className={
-                          isSelected ? "text-purple-200" : "text-[#9ca3af]"
-                        }
-                      >
-                        {item.modelNo ? `Model: ${item.modelNo}` : item.label}
-                      </span>
-                      <span
-                        className={`font-semibold ${
-                          isSelected ? "text-white" : "text-[#5b21b6]"
-                        }`}
-                      >
-                        Select →
-                      </span>
+                    {/* CHIPSET */}
+                    <div className="mt-3">
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#6b7280] uppercase tracking-wider">
+                        <svg
+                          className="h-3.5 w-3.5 text-[#9ca3af]"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <rect width="16" height="16" x="4" y="4" rx="2" />
+                          <rect width="6" height="6" x="9" y="9" rx="1" />
+                        </svg>
+                        <span>CHIPSET</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#374151]">
+                        {item.processor || `${item.chipset} chip`}
+                      </p>
+                    </div>
+
+                    {/* STORAGE */}
+                    <div className="mt-3">
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#6b7280] uppercase tracking-wider">
+                        <svg
+                          className="h-3.5 w-3.5 text-[#9ca3af]"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4 6h16" />
+                          <path d="M4 12h16" />
+                          <path d="M4 18h16" />
+                        </svg>
+                        <span>STORAGE</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#374151]">
+                        {storageDisplay}
+                      </p>
+                    </div>
+
+                    {/* MODEL NO. */}
+                    <div className="mt-3">
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#6b7280] uppercase tracking-wider">
+                        <span className="text-[#9ca3af] font-mono">#</span>
+                        <span>MODEL NO.</span>
+                      </div>
+                      <p className="mt-0.5 text-xs font-medium text-[#374151]">
+                        {item.modelNo || "A2337"}
+                      </p>
                     </div>
                   </button>
                 );
