@@ -31,6 +31,7 @@ export interface IPadConditionAnswers {
 export interface IPadEstimate {
   model: IPadModel;
   estimatedValue: number;
+  finalOffer?: number;
   basePrice: number;
   totalDeductions: number;
   isRejected: boolean;

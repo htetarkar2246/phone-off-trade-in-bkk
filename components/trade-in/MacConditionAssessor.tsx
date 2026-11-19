@@ -32,28 +32,31 @@ function QuestionBlock({
   return (
     <fieldset
       id={id}
-      className={`rounded-2xl border bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition ${
+      className={`rounded-2xl border p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition sm:p-6 ${
         hasError
-          ? "border-rose-400 bg-rose-50/20 ring-2 ring-rose-500/15"
-          : "border-[#e5e7eb]"
+          ? "border-rose-400 bg-rose-50/25 ring-2 ring-rose-500/15"
+          : "border-[#e5e7eb] bg-white"
       }`}
     >
-      {/* Dark Purple Gradient Header Banner matching screenshot */}
-      <div className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#1e1b4b] via-[#3b0764] to-[#1e1b4b] px-4 py-3 text-white shadow-xs">
-        <span className="flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white">
-          {number}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-xs sm:text-[13.5px] font-bold text-white">
-            {title}
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="text-[14.5px] font-bold text-[#111827]">
+            {number ? `${number}. ` : ""}{title} <span className="text-rose-500">*</span>
           </h3>
           {subtitle && (
-            <p className="mt-0.5 text-[11px] text-purple-200/80">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-[#6b7280]">{subtitle}</p>
           )}
         </div>
+        <span
+          className={`shrink-0 text-[11px] font-semibold ${
+            hasError ? "text-rose-600" : "text-[#9ca3af]"
+          }`}
+        >
+          {hasError ? "This field is required" : "Required"}
+        </span>
       </div>
 
-      <div className="mt-3.5 space-y-2.5">{children}</div>
+      <div className="mt-4 space-y-2.5">{children}</div>
     </fieldset>
   );
 }
@@ -62,6 +65,7 @@ function OptionCard({
   title,
   description,
   isSelected,
+  isDanger,
   onSelect,
 }: {
   title: string;
@@ -74,31 +78,24 @@ function OptionCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 sm:py-3.5 text-left transition bg-white ${
+      className={`w-full cursor-pointer rounded-xl border px-4 py-3 text-left transition ${
         isSelected
-          ? "border-[#7c3aed] bg-[#faf5ff]/50 shadow-xs ring-1 ring-[#7c3aed]"
-          : "border-[#e5e7eb] hover:border-[#7c3aed]/50 hover:bg-[#faf5ff]/20"
+          ? isDanger
+            ? "border-rose-600 bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 text-white shadow-xs"
+            : "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.24)]"
+          : "border-[#e5e7eb] bg-white text-[#111827] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
       }`}
     >
-      {/* Radio circle matching screenshot */}
-      <div
-        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition ${
-          isSelected
-            ? "border-[#7c3aed] bg-[#7c3aed]"
-            : "border-[#cbd5e1] bg-white"
-        }`}
-      >
-        {isSelected && <div className="h-1.5 w-1.5 rounded-full bg-white" />}
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <div className="text-xs sm:text-[13px] font-medium text-[#111827]">
-          {title}
-        </div>
-        {description && (
-          <p className="mt-0.5 text-[11px] text-[#6b7280]">{description}</p>
-        )}
-      </div>
+      <div className="text-[13px] font-bold">{title}</div>
+      {description && (
+        <p
+          className={`mt-0.5 text-[11.5px] leading-relaxed ${
+            isSelected ? "text-white/80" : "text-[#6b7280]"
+          }`}
+        >
+          {description}
+        </p>
+      )}
     </button>
   );
 }
@@ -118,55 +115,28 @@ export function MacConditionAssessor({
       : "Service Recommended (≥ 1000 cycles)";
   const cycleGood = cycles < 1000;
 
-  // Calculate answered count out of 10 condition questions
-  const answeredKeys = [
-    answers.unauthorizedRepair,
-    answers.lcdScreen,
-    answers.lcdAssembly,
-    answers.trackpad,
-    answers.palmrest,
-    answers.keyboard,
-    answers.bodyAssembly,
-    answers.batteryCycles,
-    answers.originalBox,
-    answers.originalAdapter,
-    answers.originalCable,
-  ];
-  const answeredCount = answeredKeys.filter((v) => v !== undefined).length;
-  const totalCount = answeredKeys.length;
-
   const storageDisplay =
-    [selectedModel.memory, selectedModel.ssd].filter(Boolean).join(" - ") ||
-    "8GB - 256GB";
+    [selectedModel.memory, selectedModel.ssd].filter(Boolean).join(" · ") ||
+    "8GB · 256GB";
 
   return (
-    <div className="space-y-6">
-      {/* Top Header & Selected device pill matching screenshot */}
-      <div className="text-center">
-        <h2 className="font-display text-[22px] sm:text-[26px] font-bold text-[#111827]">
-          Condition
-        </h2>
-        <p className="mt-1 text-xs sm:text-sm text-[#6b7280]">
-          Answer few questions about your device condition
-        </p>
-
-        {/* Purple gradient device badge matching screenshot */}
-        <div className="mx-auto mt-4 max-w-[440px] rounded-xl border border-[#e9d5ff] bg-[#faf5ff] p-3 text-center shadow-xs">
-          <p className="text-xs sm:text-sm font-bold text-[#6d28d9]">
-            {selectedModel.modelNo || "A2337"} - {selectedModel.deviceName}
+    <div className="space-y-4">
+      {/* Selected device pill header matching iPhone */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e5e7eb] bg-white px-5 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div>
+          <span className="text-xs font-medium text-[#6b7280]">
+            Selected Device
+          </span>
+          <p className="font-display text-sm font-bold text-[#111827]">
+            {selectedModel.deviceName}
           </p>
-          <p className="mt-0.5 text-[11px] sm:text-xs text-[#7c3aed]">
-            {selectedModel.processor || `${selectedModel.chipset} chip`} |{" "}
-            {storageDisplay}
-          </p>
-        </div>
-
-        <div className="mx-auto mt-4 flex max-w-[860px] items-center justify-between text-xs px-1">
-          <span className="text-[#9ca3af]">* Required</span>
-          <span className="font-semibold text-[#7c3aed]">
-            {answeredCount}/{totalCount} Questions
+          <span className="text-[11px] text-[#6b7280]">
+            {selectedModel.processor || `${selectedModel.chipset} chip`} · {storageDisplay}
           </span>
         </div>
+        <span className="rounded-full border border-[#e9d5ff] bg-[#faf5ff] px-3 py-1 text-xs font-semibold text-[#5b21b6]">
+          Step 3 of 4
+        </span>
       </div>
 
       {/* 1. Unauthorized Repair */}
@@ -458,28 +428,18 @@ export function MacConditionAssessor({
       {/* 8. Battery Cycle Count */}
       <fieldset
         id="mac-question-batteryCycles"
-        className="rounded-2xl border border-[#e5e7eb] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+        className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6"
       >
-        {/* Dark Purple Gradient Header Banner matching screenshot */}
-        <div className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#1e1b4b] via-[#3b0764] to-[#1e1b4b] px-4 py-3 text-white shadow-xs">
-          <span className="flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white">
-            8
-          </span>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-xs sm:text-[13.5px] font-bold text-white">
-              Battery Cycle Count စစ်ဆေးခြင်း
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-[14.5px] font-bold text-[#111827]">
+              8. Battery Cycle Count <span className="text-rose-500">*</span>
             </h3>
-            <p className="mt-0.5 text-[11px] text-purple-200/80">
+            <p className="mt-0.5 text-xs text-[#6b7280]">
               System Information → Power → Cycle Count တွင် ကြည့်ရှုထည့်သွင်းပါ
             </p>
           </div>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-[#e5e7eb] bg-white p-4">
-          <span className="text-xs font-semibold text-[#374151]">
-            Enter Battery Cycles
-          </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <input
               type="number"
               min={0}
@@ -492,9 +452,9 @@ export function MacConditionAssessor({
                 }
               }}
               aria-label="Battery Cycle Count"
-              className="w-24 rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-center text-sm font-bold text-[#111827] focus:border-[#7c3aed] focus:outline-none"
+              className="w-20 rounded-lg border border-[#e5e7eb] bg-white px-2.5 py-1 text-sm font-bold text-[#111827] focus:border-[#5b21b6] focus:outline-none"
             />
-            <span className="text-xs font-medium text-[#6b7280]">cycles</span>
+            <span className="text-xs font-semibold text-[#6b7280]">cycles</span>
           </div>
         </div>
 
@@ -505,10 +465,10 @@ export function MacConditionAssessor({
           value={Math.min(1500, cycles)}
           onChange={(e) => onSelectAnswer("batteryCycles", Number(e.target.value))}
           aria-label="Battery cycles slider"
-          className="mt-3 w-full accent-[#7c3aed]"
+          className="mt-3 w-full accent-[#4c1d95]"
         />
 
-        <div className="mt-3 flex items-center justify-between rounded-xl border border-[#f1f2f4] bg-[#fafafa] px-4 py-2 text-xs">
+        <div className="mt-3 flex items-center justify-between rounded-xl border border-[#f1f2f4] bg-[#fafafa] px-4 py-2.5 text-xs">
           <span className="font-medium text-[#4b5563]">
             Battery Health Status:
           </span>
