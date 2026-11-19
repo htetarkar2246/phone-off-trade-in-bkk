@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   formatMmk,
-  TRADE_UP_MODELS,
   type TradeInEstimate,
   type TradeUpModel,
 } from "@/lib/trade-in";
+import { fetchUpgradeModels } from "@/lib/api";
 
 interface EstimateSummaryProps {
   estimate: TradeInEstimate;
@@ -59,16 +59,27 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [tradeUpQuery, setTradeUpQuery] = useState("");
+  const [tradeUpModels, setTradeUpModels] = useState<TradeUpModel[]>([]);
   const [selectedTradeUp, setSelectedTradeUp] = useState<TradeUpModel | null>(
     null
   );
 
+  useEffect(() => {
+    fetchUpgradeModels().then((res) => {
+      if (res.connected && Array.isArray(res.results)) {
+        setTradeUpModels(res.results);
+      } else {
+        setTradeUpModels([]);
+      }
+    });
+  }, []);
+
   const normalizedQuery = tradeUpQuery.trim().toLowerCase();
   const filteredTradeUpModels = normalizedQuery
-    ? TRADE_UP_MODELS.filter((model) =>
+    ? tradeUpModels.filter((model) =>
         model.label.toLowerCase().includes(normalizedQuery)
       )
-    : TRADE_UP_MODELS;
+    : tradeUpModels;
 
   const topUpDifference = selectedTradeUp
     ? Math.max(0, selectedTradeUp.priceMmk - estimate.estimatedValue)
@@ -205,7 +216,9 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
             >
               {filteredTradeUpModels.length === 0 ? (
                 <div className="px-4 py-4 text-center text-xs text-[#6b7280]">
-                  No models found matching &ldquo;{tradeUpQuery}&rdquo;
+                  {tradeUpModels.length === 0
+                    ? "No upgrade models available (API disconnected)"
+                    : `No models found matching "${tradeUpQuery}"`}
                 </div>
               ) : (
                 <ul role="listbox" aria-label="New iPhone models" className="divide-y divide-[#f3f4f6]">

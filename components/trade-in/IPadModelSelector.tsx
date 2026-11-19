@@ -7,6 +7,9 @@ interface IPadModelSelectorProps {
   models: IPadModel[];
   searchQuery: string;
   selectedModelId: string | null;
+  isLoading?: boolean;
+  apiError?: string | null;
+  onRetry?: () => void;
   onSearchChange: (q: string) => void;
   onSelectModel: (model: IPadModel) => void;
   onResetSearch: () => void;
@@ -16,6 +19,9 @@ export function IPadModelSelector({
   models,
   searchQuery,
   selectedModelId,
+  isLoading,
+  apiError,
+  onRetry,
   onSearchChange,
   onSelectModel,
   onResetSearch,
@@ -43,100 +49,161 @@ export function IPadModelSelector({
         Choose your iPad model to get an accurate trade-in estimate
       </p>
 
-      {/* Search Input */}
-      <div className="relative mt-5 sm:mt-6">
-        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#9ca3af]">
-          <svg
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-        </span>
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search iPad models..."
-          aria-label="Search iPad models"
-          className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/15"
-        />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={onResetSearch}
-            aria-label="Clear search"
-            className="absolute inset-y-0 right-3 flex items-center text-xs font-semibold text-[#6b7280] hover:text-[#111827]"
-          >
-            ✕
-          </button>
-        )}
-      </div>
-
-      {/* Model Counter row */}
-      <div className="mt-3 flex items-center justify-between text-xs text-[#6b7280]">
-        <span>
-          Showing {filteredModels.length} of {models.length} iPad models
-        </span>
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={onResetSearch}
-            className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#5b21b6] hover:underline"
-          >
-            Reset search
-          </button>
-        )}
-      </div>
-
-      {/* Model Grid */}
-      {filteredModels.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-[#e5e7eb] px-6 py-10 text-center">
-          <p className="text-sm font-medium text-[#4b5563]">
-            No iPad models found matching &ldquo;{searchQuery}&rdquo;.
+      {/* Loading state */}
+      {isLoading ? (
+        <div className="py-12 text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#5b21b6] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+          <p className="mt-4 text-sm font-medium text-[#6b7280]">
+            Connecting to API and loading models...
           </p>
-          <button
-            type="button"
-            onClick={onResetSearch}
-            className="mt-3 text-sm font-semibold text-[#5b21b6] hover:underline"
-          >
-            Reset search
-          </button>
+        </div>
+      ) : apiError || models.length === 0 ? (
+        /* Disconnected / No API / Empty state */
+        <div className="mt-5 rounded-2xl border border-red-200 bg-red-50/60 p-6 text-center sm:p-8">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
+            <svg
+              className="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <h3 className="mt-3 text-base font-bold text-red-950 sm:text-lg">
+            No API Connected
+          </h3>
+          <p className="mx-auto mt-1 max-w-md text-xs text-red-700 sm:text-sm">
+            {apiError ||
+              "No device models found because the backend API is disconnected or unreachable."}
+          </p>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-95"
+            >
+              <svg
+                className="h-3.5 w-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 21h5v-5" />
+              </svg>
+              <span>Retry Connection</span>
+            </button>
+          )}
         </div>
       ) : (
-        <div
-          role="listbox"
-          aria-label="iPad models"
-          className="mt-4 grid max-h-[460px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 sm:gap-3 md:grid-cols-3"
-        >
-          {filteredModels.map((item) => {
-            const isSelected = item.id === selectedModelId;
-
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                onClick={() => onSelectModel(item)}
-                className={`flex cursor-pointer items-center justify-center rounded-xl border px-3.5 py-3.5 text-center text-xs font-bold transition sm:text-[13px] ${
-                  isSelected
-                    ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
-                    : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
-                }`}
+        <>
+          {/* Search Input */}
+          <div className="relative mt-5 sm:mt-6">
+            <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#9ca3af]">
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <span>{item.label}</span>
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search iPad models..."
+              aria-label="Search iPad models"
+              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/15"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={onResetSearch}
+                aria-label="Clear search"
+                className="absolute inset-y-0 right-3 flex items-center text-xs font-medium text-[#6b7280] hover:text-[#111827]"
+              >
+                Clear
               </button>
-            );
-          })}
-        </div>
+            )}
+          </div>
+
+          {/* Model Count Summary */}
+          <div className="mt-3 flex items-center justify-between text-xs text-[#6b7280]">
+            <span>
+              Showing {filteredModels.length} of {models.length} iPad models
+            </span>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={onResetSearch}
+                className="font-medium text-[#5b21b6] hover:underline"
+              >
+                Reset filter
+              </button>
+            )}
+          </div>
+
+          {/* Grid */}
+          {filteredModels.length === 0 ? (
+            <div className="mt-6 rounded-xl border border-dashed border-[#e5e7eb] px-6 py-10 text-center">
+              <p className="text-sm font-medium text-[#4b5563]">
+                No iPad models found matching &ldquo;{searchQuery}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={onResetSearch}
+                className="mt-3 text-sm font-semibold text-[#5b21b6] hover:underline"
+              >
+                Reset search
+              </button>
+            </div>
+          ) : (
+            <div
+              role="listbox"
+              aria-label="iPad models"
+              className="mt-4 grid grid-cols-1 gap-2.5 sm:max-h-[380px] sm:grid-cols-2 sm:gap-3 sm:overflow-y-auto sm:pr-1.5 md:grid-cols-3"
+            >
+              {filteredModels.map((item) => {
+                const isSelected = item.id === selectedModelId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => onSelectModel(item)}
+                    className={`cursor-pointer rounded-xl border px-3.5 py-3 text-center text-[13px] font-bold transition ${
+                      isSelected
+                        ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
+                        : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

@@ -69,24 +69,7 @@ export function formatMmk(amount: number): string {
   return `${amount.toLocaleString("en-US")} MMK`;
 }
 
-export const TRADE_UP_MODELS: TradeUpModel[] = [
-  { id: "new-16-pm-1tb", label: "iPhone 16 Pro Max 1TB", priceMmk: 6850000 },
-  { id: "new-16-pm-512", label: "iPhone 16 Pro Max 512GB", priceMmk: 6150000 },
-  { id: "new-16-pm-256", label: "iPhone 16 Pro Max 256GB", priceMmk: 5450000 },
-  { id: "new-16-p-1tb", label: "iPhone 16 Pro 1TB", priceMmk: 6250000 },
-  { id: "new-16-p-512", label: "iPhone 16 Pro 512GB", priceMmk: 5550000 },
-  { id: "new-16-p-256", label: "iPhone 16 Pro 256GB", priceMmk: 4950000 },
-  { id: "new-16-p-128", label: "iPhone 16 Pro 128GB", priceMmk: 4450000 },
-  { id: "new-16-plus-512", label: "iPhone 16 Plus 512GB", priceMmk: 4850000 },
-  { id: "new-16-plus-256", label: "iPhone 16 Plus 256GB", priceMmk: 4350000 },
-  { id: "new-16-plus-128", label: "iPhone 16 Plus 128GB", priceMmk: 3950000 },
-  { id: "new-16-512", label: "iPhone 16 512GB", priceMmk: 4450000 },
-  { id: "new-16-256", label: "iPhone 16 256GB", priceMmk: 4050000 },
-  { id: "new-16-128", label: "iPhone 16 128GB", priceMmk: 3650000 },
-  { id: "new-15-pm-256", label: "iPhone 15 Pro Max 256GB", priceMmk: 4450000 },
-  { id: "new-15-p-128", label: "iPhone 15 Pro 128GB", priceMmk: 3750000 },
-  { id: "new-15-128", label: "iPhone 15 128GB", priceMmk: 2950000 },
-];
+export const TRADE_UP_MODELS: TradeUpModel[] = [];
 
 export const DEVICE_FUNCTION_CHECKS = [
   "Face ID / Touch ID",
@@ -99,88 +82,7 @@ export const DEVICE_FUNCTION_CHECKS = [
   "SIM / Cellular Signal",
 ];
 
-export const IPHONE_MODELS: IPhoneModel[] = [
-  // iPhone 11 series (MMK base trade-in values)
-  { id: "iphone-11-64", label: "iPhone 11 64GB", series: "iPhone 11", storage: "64GB", baseValue: 900000 },
-  { id: "iphone-11-128", label: "iPhone 11 128GB", series: "iPhone 11", storage: "128GB", baseValue: 1000000 },
-  { id: "iphone-11-256", label: "iPhone 11 256GB", series: "iPhone 11", storage: "256GB", baseValue: 1100000 },
-  { id: "iphone-11-pro-64", label: "iPhone 11 Pro 64GB", series: "iPhone 11 Pro", storage: "64GB", baseValue: 1150000 },
-  { id: "iphone-11-pro-256", label: "iPhone 11 Pro 256GB", series: "iPhone 11 Pro", storage: "256GB", baseValue: 1300000 },
-  { id: "iphone-11-pro-512", label: "iPhone 11 Pro 512GB", series: "iPhone 11 Pro", storage: "512GB", baseValue: 1400000 },
-  { id: "iphone-11-pro-max-64", label: "iPhone 11 Pro Max 64GB", series: "iPhone 11 Pro Max", storage: "64GB", baseValue: 1350000 },
-  { id: "iphone-11-pro-max-256", label: "iPhone 11 Pro Max 256GB", series: "iPhone 11 Pro Max", storage: "256GB", baseValue: 1500000 },
-  { id: "iphone-11-pro-max-512", label: "iPhone 11 Pro Max 512GB", series: "iPhone 11 Pro Max", storage: "512GB", baseValue: 1620000 },
-
-  // iPhone 12 series
-  { id: "iphone-12-64", label: "iPhone 12 64GB", series: "iPhone 12", storage: "64GB", baseValue: 1200000 },
-  { id: "iphone-12-128", label: "iPhone 12 128GB", series: "iPhone 12", storage: "128GB", baseValue: 1320000 },
-  { id: "iphone-12-256", label: "iPhone 12 256GB", series: "iPhone 12", storage: "256GB", baseValue: 1450000 },
-  { id: "iphone-12-mini-64", label: "iPhone 12 mini 64GB", series: "iPhone 12 mini", storage: "64GB", baseValue: 1000000 },
-  { id: "iphone-12-mini-128", label: "iPhone 12 mini 128GB", series: "iPhone 12 mini", storage: "128GB", baseValue: 1120000 },
-  { id: "iphone-12-mini-256", label: "iPhone 12 mini 256GB", series: "iPhone 12 mini", storage: "256GB", baseValue: 1220000 },
-  { id: "iphone-12-pro-128", label: "iPhone 12 Pro 128GB", series: "iPhone 12 Pro", storage: "128GB", baseValue: 1650000 },
-  { id: "iphone-12-pro-256", label: "iPhone 12 Pro 256GB", series: "iPhone 12 Pro", storage: "256GB", baseValue: 1800000 },
-  { id: "iphone-12-pro-512", label: "iPhone 12 Pro 512GB", series: "iPhone 12 Pro", storage: "512GB", baseValue: 1950000 },
-  { id: "iphone-12-pro-max-128", label: "iPhone 12 Pro Max 128GB", series: "iPhone 12 Pro Max", storage: "128GB", baseValue: 1950000 },
-  { id: "iphone-12-pro-max-256", label: "iPhone 12 Pro Max 256GB", series: "iPhone 12 Pro Max", storage: "256GB", baseValue: 2100000 },
-  { id: "iphone-12-pro-max-512", label: "iPhone 12 Pro Max 512GB", series: "iPhone 12 Pro Max", storage: "512GB", baseValue: 2250000 },
-
-  // iPhone 13 series
-  { id: "iphone-13-128", label: "iPhone 13 128GB", series: "iPhone 13", storage: "128GB", baseValue: 1700000 },
-  { id: "iphone-13-256", label: "iPhone 13 256GB", series: "iPhone 13", storage: "256GB", baseValue: 1850000 },
-  { id: "iphone-13-512", label: "iPhone 13 512GB", series: "iPhone 13", storage: "512GB", baseValue: 2000000 },
-  { id: "iphone-13-mini-128", label: "iPhone 13 mini 128GB", series: "iPhone 13 mini", storage: "128GB", baseValue: 1450000 },
-  { id: "iphone-13-mini-256", label: "iPhone 13 mini 256GB", series: "iPhone 13 mini", storage: "256GB", baseValue: 1600000 },
-  { id: "iphone-13-mini-512", label: "iPhone 13 mini 512GB", series: "iPhone 13 mini", storage: "512GB", baseValue: 1750000 },
-  { id: "iphone-13-pro-128", label: "iPhone 13 Pro 128GB", series: "iPhone 13 Pro", storage: "128GB", baseValue: 2150000 },
-  { id: "iphone-13-pro-256", label: "iPhone 13 Pro 256GB", series: "iPhone 13 Pro", storage: "256GB", baseValue: 2320000 },
-  { id: "iphone-13-pro-512", label: "iPhone 13 Pro 512GB", series: "iPhone 13 Pro", storage: "512GB", baseValue: 2500000 },
-  { id: "iphone-13-pro-max-128", label: "iPhone 13 Pro Max 128GB", series: "iPhone 13 Pro Max", storage: "128GB", baseValue: 2550000 },
-  { id: "iphone-13-pro-max-256", label: "iPhone 13 Pro Max 256GB", series: "iPhone 13 Pro Max", storage: "256GB", baseValue: 2750000 },
-  { id: "iphone-13-pro-max-512", label: "iPhone 13 Pro Max 512GB", series: "iPhone 13 Pro Max", storage: "512GB", baseValue: 2950000 },
-
-  // iPhone 14 series
-  { id: "iphone-14-128", label: "iPhone 14 128GB", series: "iPhone 14", storage: "128GB", baseValue: 2100000 },
-  { id: "iphone-14-256", label: "iPhone 14 256GB", series: "iPhone 14", storage: "256GB", baseValue: 2280000 },
-  { id: "iphone-14-512", label: "iPhone 14 512GB", series: "iPhone 14", storage: "512GB", baseValue: 2480000 },
-  { id: "iphone-14-plus-128", label: "iPhone 14 Plus 128GB", series: "iPhone 14 Plus", storage: "128GB", baseValue: 2300000 },
-  { id: "iphone-14-plus-256", label: "iPhone 14 Plus 256GB", series: "iPhone 14 Plus", storage: "256GB", baseValue: 2480000 },
-  { id: "iphone-14-plus-512", label: "iPhone 14 Plus 512GB", series: "iPhone 14 Plus", storage: "512GB", baseValue: 2680000 },
-  { id: "iphone-14-pro-128", label: "iPhone 14 Pro 128GB", series: "iPhone 14 Pro", storage: "128GB", baseValue: 2800000 },
-  { id: "iphone-14-pro-256", label: "iPhone 14 Pro 256GB", series: "iPhone 14 Pro", storage: "256GB", baseValue: 3000000 },
-  { id: "iphone-14-pro-512", label: "iPhone 14 Pro 512GB", series: "iPhone 14 Pro", storage: "512GB", baseValue: 3250000 },
-  { id: "iphone-14-pro-max-128", label: "iPhone 14 Pro Max 128GB", series: "iPhone 14 Pro Max", storage: "128GB", baseValue: 3200000 },
-  { id: "iphone-14-pro-max-256", label: "iPhone 14 Pro Max 256GB", series: "iPhone 14 Pro Max", storage: "256GB", baseValue: 3450000 },
-  { id: "iphone-14-pro-max-512", label: "iPhone 14 Pro Max 512GB", series: "iPhone 14 Pro Max", storage: "512GB", baseValue: 3700000 },
-
-  // iPhone 15 series
-  { id: "iphone-15-128", label: "iPhone 15 128GB", series: "iPhone 15", storage: "128GB", baseValue: 2800000 },
-  { id: "iphone-15-256", label: "iPhone 15 256GB", series: "iPhone 15", storage: "256GB", baseValue: 3000000 },
-  { id: "iphone-15-512", label: "iPhone 15 512GB", series: "iPhone 15", storage: "512GB", baseValue: 3250000 },
-  { id: "iphone-15-plus-128", label: "iPhone 15 Plus 128GB", series: "iPhone 15 Plus", storage: "128GB", baseValue: 3050000 },
-  { id: "iphone-15-plus-256", label: "iPhone 15 Plus 256GB", series: "iPhone 15 Plus", storage: "256GB", baseValue: 3250000 },
-  { id: "iphone-15-plus-512", label: "iPhone 15 Plus 512GB", series: "iPhone 15 Plus", storage: "512GB", baseValue: 3500000 },
-  { id: "iphone-15-pro-128", label: "iPhone 15 Pro 128GB", series: "iPhone 15 Pro", storage: "128GB", baseValue: 3650000 },
-  { id: "iphone-15-pro-256", label: "iPhone 15 Pro 256GB", series: "iPhone 15 Pro", storage: "256GB", baseValue: 3900000 },
-  { id: "iphone-15-pro-512", label: "iPhone 15 Pro 512GB", series: "iPhone 15 Pro", storage: "512GB", baseValue: 4200000 },
-  { id: "iphone-15-pro-max-256", label: "iPhone 15 Pro Max 256GB", series: "iPhone 15 Pro Max", storage: "256GB", baseValue: 4300000 },
-  { id: "iphone-15-pro-max-512", label: "iPhone 15 Pro Max 512GB", series: "iPhone 15 Pro Max", storage: "512GB", baseValue: 4600000 },
-  { id: "iphone-15-pro-max-1tb", label: "iPhone 15 Pro Max 1TB", series: "iPhone 15 Pro Max", storage: "1TB", baseValue: 4950000 },
-
-  // iPhone 16 series
-  { id: "iphone-16-128", label: "iPhone 16 128GB", series: "iPhone 16", storage: "128GB", baseValue: 3500000 },
-  { id: "iphone-16-256", label: "iPhone 16 256GB", series: "iPhone 16", storage: "256GB", baseValue: 3750000 },
-  { id: "iphone-16-512", label: "iPhone 16 512GB", series: "iPhone 16", storage: "512GB", baseValue: 4050000 },
-  { id: "iphone-16-plus-128", label: "iPhone 16 Plus 128GB", series: "iPhone 16 Plus", storage: "128GB", baseValue: 3800000 },
-  { id: "iphone-16-plus-256", label: "iPhone 16 Plus 256GB", series: "iPhone 16 Plus", storage: "256GB", baseValue: 4050000 },
-  { id: "iphone-16-plus-512", label: "iPhone 16 Plus 512GB", series: "iPhone 16 Plus", storage: "512GB", baseValue: 4350000 },
-  { id: "iphone-16-pro-128", label: "iPhone 16 Pro 128GB", series: "iPhone 16 Pro", storage: "128GB", baseValue: 4450000 },
-  { id: "iphone-16-pro-256", label: "iPhone 16 Pro 256GB", series: "iPhone 16 Pro", storage: "256GB", baseValue: 4750000 },
-  { id: "iphone-16-pro-512", label: "iPhone 16 Pro 512GB", series: "iPhone 16 Pro", storage: "512GB", baseValue: 5050000 },
-  { id: "iphone-16-pro-max-256", label: "iPhone 16 Pro Max 256GB", series: "iPhone 16 Pro Max", storage: "256GB", baseValue: 5150000 },
-  { id: "iphone-16-pro-max-512", label: "iPhone 16 Pro Max 512GB", series: "iPhone 16 Pro Max", storage: "512GB", baseValue: 5500000 },
-  { id: "iphone-16-pro-max-1tb", label: "iPhone 16 Pro Max 1TB", series: "iPhone 16 Pro Max", storage: "1TB", baseValue: 5850000 },
-];
+export const IPHONE_MODELS: IPhoneModel[] = [];
 
 export const CEIR_QUESTION: ConditionQuestion = {
   id: "ceirStatus",

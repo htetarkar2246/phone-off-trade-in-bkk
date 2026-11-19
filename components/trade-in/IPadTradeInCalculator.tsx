@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   calculateIPadEstimate,
-  IPAD_MODELS,
   isIPadConditionComplete,
   type IPadConditionAnswers,
   type IPadEstimate,
   type IPadModel,
 } from "@/lib/ipad-data";
+import { fetchIPadModels } from "@/lib/api";
 import { CategoryNav } from "./CategoryNav";
 import { IPadConditionAssessor } from "./IPadConditionAssessor";
 import { IPadEstimateSummary } from "./IPadEstimateSummary";
@@ -20,10 +20,33 @@ import { IPadTermsAndConditions } from "./IPadTermsAndConditions";
 export function IPadTradeInCalculator() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [searchQuery, setSearchQuery] = useState("");
+  const [models, setModels] = useState<IPadModel[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<IPadModel | null>(null);
   const [conditionAnswers, setConditionAnswers] =
     useState<IPadConditionAnswers>({});
   const [showValidationErrors, setShowValidationErrors] = useState(false);
+
+  const loadModels = useCallback(async () => {
+    setIsLoading(true);
+    setApiError(null);
+    const response = await fetchIPadModels();
+    if (!response.connected || response.error) {
+      setModels([]);
+      setApiError(
+        response.error || "No API connected. Unable to retrieve iPad models."
+      );
+    } else {
+      setModels(response.results);
+      setApiError(null);
+    }
+    setIsLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadModels();
+  }, [loadModels]);
 
   const canProceedFromStep1 = selectedModel !== null;
   const canProceedFromStep2 = isIPadConditionComplete(conditionAnswers);
@@ -60,23 +83,18 @@ export function IPadTradeInCalculator() {
 
   function handleBack() {
     setShowValidationErrors(false);
-    if (step === 2) {
-      setStep(1);
-    } else if (step === 3) {
-      setStep(2);
-    }
+    if (step === 2) setStep(1);
+    else if (step === 3) setStep(2);
   }
 
   function handleNext() {
     if (step === 1 && canProceedFromStep1) {
       setShowValidationErrors(false);
       setStep(2);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (step === 2) {
       if (canProceedFromStep2) {
         setShowValidationErrors(false);
         setStep(3);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setShowValidationErrors(true);
         const firstMissing = getFirstMissingFieldId();
@@ -84,10 +102,8 @@ export function IPadTradeInCalculator() {
           const el = document.getElementById(firstMissing);
           if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
-            const button = el.querySelector<HTMLElement>(
-              "button, input, [tabindex]:not([tabindex='-1'])"
-            );
-            button?.focus({ preventScroll: true });
+            const btn = el.querySelector<HTMLElement>("button, input");
+            btn?.focus({ preventScroll: true });
           }
         }
       }
@@ -102,7 +118,6 @@ export function IPadTradeInCalculator() {
     setConditionAnswers({});
     setShowValidationErrors(false);
     setSearchQuery("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const estimate: IPadEstimate | null =
@@ -113,7 +128,6 @@ export function IPadTradeInCalculator() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <main className="mx-auto flex w-full max-w-[900px] flex-1 flex-col items-center px-5 pb-8 pt-7 sm:px-6 sm:pb-10 sm:pt-10">
-        {/* Header & Logo */}
         <header className="flex flex-col items-center text-center">
           <Image
             src="/xtrasure-isure-logo.png"
@@ -151,7 +165,10 @@ export function IPadTradeInCalculator() {
             className="mt-4 w-full rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mt-5 sm:px-8 sm:py-7"
           >
             <IPadModelSelector
-              models={IPAD_MODELS}
+              models={models}
+              isLoading={isLoading}
+              apiError={apiError}
+              onRetry={loadModels}
               searchQuery={searchQuery}
               selectedModelId={selectedModel?.id ?? null}
               onSearchChange={setSearchQuery}
@@ -187,7 +204,6 @@ export function IPadTradeInCalculator() {
         )}
       </main>
 
-      {/* Sticky Bottom Footer */}
       <footer className="sticky bottom-0 z-20 border-t border-[#f3f4f6] bg-white/95 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
         <div className="mx-auto flex w-full max-w-[900px] items-center justify-between px-5 py-3.5 sm:px-6">
           <button
@@ -222,11 +238,11 @@ export function IPadTradeInCalculator() {
                 : "inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45"
             }
           >
-            {step === 1
-              ? "Continue"
-              : step === 2
-              ? "Continue"
-              : "Start Over"}
+            {step === 2
+              ? "Get Estimate"
+              : step === 3
+                ? "Start Over"
+                : "Next"}
             {step !== 3 && (
               <svg
                 className="h-4 w-4"
@@ -248,4 +264,3 @@ export function IPadTradeInCalculator() {
     </div>
   );
 }
-

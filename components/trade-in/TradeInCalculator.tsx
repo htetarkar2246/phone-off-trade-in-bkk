@@ -1,16 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   calculateEstimate,
-  IPHONE_MODELS,
   isConditionComplete,
   type CalculatorStep,
   type ConditionAnswers,
   type ConditionQuestionId,
   type IPhoneModel,
 } from "@/lib/trade-in";
+import { fetchIPhoneModels } from "@/lib/api";
 import { CategoryNav } from "./CategoryNav";
 import { ConditionAssessor } from "./ConditionAssessor";
 import { EstimateSummary } from "./EstimateSummary";
@@ -22,11 +22,34 @@ export function TradeInCalculator() {
   const [step, setStep] = useState<CalculatorStep>(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [showAllMobileModels, setShowAllMobileModels] = useState(false);
+  const [models, setModels] = useState<IPhoneModel[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<IPhoneModel | null>(null);
   const [conditionAnswers, setConditionAnswers] = useState<ConditionAnswers>({
     batteryHealth: 100,
   });
   const [showValidationErrors, setShowValidationErrors] = useState(false);
+
+  const loadModels = useCallback(async () => {
+    setIsLoading(true);
+    setApiError(null);
+    const response = await fetchIPhoneModels();
+    if (!response.connected || response.error) {
+      setModels([]);
+      setApiError(
+        response.error || "No API connected. Unable to retrieve iPhone models."
+      );
+    } else {
+      setModels(response.results);
+      setApiError(null);
+    }
+    setIsLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadModels();
+  }, [loadModels]);
 
   const canProceedFromStep1 = selectedModel !== null;
   const canProceedFromStep2 = isConditionComplete(conditionAnswers);
@@ -164,7 +187,10 @@ export function TradeInCalculator() {
             className="mt-4 w-full rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mt-5 sm:px-8 sm:py-7"
           >
             <ModelSelector
-              models={IPHONE_MODELS}
+              models={models}
+              isLoading={isLoading}
+              apiError={apiError}
+              onRetry={loadModels}
               searchQuery={searchQuery}
               selectedModelId={selectedModel?.id ?? null}
               showAllMobile={showAllMobileModels}
