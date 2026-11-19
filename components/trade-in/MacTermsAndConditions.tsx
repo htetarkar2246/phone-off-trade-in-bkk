@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { fetchTerms, type TermsData } from "@/lib/api";
 
 interface MacTermsAndConditionsProps {
   isOpen?: boolean;
@@ -45,8 +46,17 @@ export function MacTermsAndConditions({
   showTriggerButton = true,
 }: MacTermsAndConditionsProps) {
   const [internalOpen, setInternalOpen] = useState(false);
+  const [apiTerms, setApiTerms] = useState<TermsData | null>(null);
   const isControlled = typeof controlledIsOpen === "boolean";
   const isOpen = isControlled ? controlledIsOpen : internalOpen;
+
+  useEffect(() => {
+    fetchTerms("mac").then((res) => {
+      if (res.connected && res.data) {
+        setApiTerms(res.data);
+      }
+    });
+  }, []);
 
   function handleClose() {
     if (isControlled) {
@@ -127,7 +137,7 @@ export function MacTermsAndConditions({
                   id="mac-terms-modal-title"
                   className="text-base font-bold text-[#111827]"
                 >
-                  Learn Mac Trade-in Reject Conditions
+                  {apiTerms?.title || "Learn Mac Trade-in Reject Conditions"}
                 </h2>
               </div>
 
@@ -155,30 +165,36 @@ export function MacTermsAndConditions({
 
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
-              <div className="rounded-xl border border-[#e5e7eb] bg-white p-5">
-                <p className="text-[13px] font-semibold leading-relaxed text-[#111827]">
-                  Mac Trade-in လုပ်ဆောင်ရာတွင် အောက်ပါအချက်များဖြစ်ပေါ်နေပါက Reject
-                  ဖြစ်ပေါ်နိုင်ပါသည်။
-                </p>
-
-                <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-[#374151]">
-                  {MAC_REJECT_ITEMS.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Remarks box */}
-                <div className="mt-5 rounded-xl border border-[#e5e7eb] bg-[#fafafa] p-3.5 text-xs text-[#374151]">
-                  <strong className="font-semibold text-[#111827]">
-                    Remarks:
-                  </strong>{" "}
-                  Device Condition ပေါ်မူတည်ပြီး Deduction Price များ
-                  ထပ်ရှိနိုင်ပါသည်။
+              {apiTerms?.body ? (
+                <div className="rounded-xl border border-[#e5e7eb] bg-white p-5 whitespace-pre-line text-[13px] leading-relaxed text-[#374151]">
+                  {apiTerms.body}
                 </div>
-              </div>
+              ) : (
+                <div className="rounded-xl border border-[#e5e7eb] bg-white p-5">
+                  <p className="text-[13px] font-semibold leading-relaxed text-[#111827]">
+                    Mac Trade-in လုပ်ဆောင်ရာတွင် အောက်ပါအချက်များဖြစ်ပေါ်နေပါက Reject
+                    ဖြစ်ပေါ်နိုင်ပါသည်။
+                  </p>
+
+                  <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-[#374151]">
+                    {MAC_REJECT_ITEMS.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Remarks box */}
+                  <div className="mt-5 rounded-xl border border-[#e5e7eb] bg-[#fafafa] p-3.5 text-xs text-[#374151]">
+                    <strong className="font-semibold text-[#111827]">
+                      Remarks:
+                    </strong>{" "}
+                    Device Condition ပေါ်မူတည်ပြီး Deduction Price များ
+                    ထပ်ရှိနိုင်ပါသည်။
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Footer button */}

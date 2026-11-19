@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { fetchTerms, type TermsData } from "@/lib/api";
 
 interface WatchTermsAndConditionsProps {
   isOpen?: boolean;
@@ -44,8 +45,17 @@ export function WatchTermsAndConditions({
   showTriggerButton = true,
 }: WatchTermsAndConditionsProps) {
   const [internalOpen, setInternalOpen] = useState(false);
+  const [apiTerms, setApiTerms] = useState<TermsData | null>(null);
   const isControlled = typeof controlledIsOpen === "boolean";
   const isOpen = isControlled ? controlledIsOpen : internalOpen;
+
+  useEffect(() => {
+    fetchTerms("watch").then((res) => {
+      if (res.connected && res.data) {
+        setApiTerms(res.data);
+      }
+    });
+  }, []);
 
   function handleClose() {
     if (isControlled) {
@@ -137,7 +147,7 @@ export function WatchTermsAndConditions({
                   id="watch-terms-modal-title"
                   className="font-display text-[17px] font-bold tracking-tight text-[#0f172a]"
                 >
-                  Learn Trade-in Reject Conditions
+                  {apiTerms?.title || "Learn Trade-in Reject Conditions"}
                 </h3>
               </div>
               <button
@@ -163,23 +173,31 @@ export function WatchTermsAndConditions({
 
             {/* Body */}
             <div className="max-h-[70vh] overflow-y-auto px-6 py-5 text-sm">
-              <p className="font-semibold leading-relaxed text-[#1e293b]">
-                Apple Watch Trade-in ပြုလုပ်ရာတွင် အောက်ပါအချက်များဖြစ်ပေါ်နေပါက Reject ဖြစ်ပေါ်နိုင်ပါသည်။
-              </p>
+              {apiTerms?.body ? (
+                <div className="whitespace-pre-line text-[13px] leading-relaxed text-[#475569]">
+                  {apiTerms.body}
+                </div>
+              ) : (
+                <>
+                  <p className="font-semibold leading-relaxed text-[#1e293b]">
+                    Apple Watch Trade-in ပြုလုပ်ရာတွင် အောက်ပါအချက်များဖြစ်ပေါ်နေပါက Reject ဖြစ်ပေါ်နိုင်ပါသည်။
+                  </p>
 
-              <ul className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-[#475569]">
-                {WATCH_REJECT_ITEMS.map((item, index) => (
-                  <li key={index} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                  <ul className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-[#475569]">
+                    {WATCH_REJECT_ITEMS.map((item, index) => (
+                      <li key={index} className="flex items-start gap-2.5">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <div className="mt-5 rounded-xl border border-[#fed7aa] bg-[#fffbeb] p-3 text-xs leading-relaxed text-[#9a3412]">
-                <strong className="font-semibold">Remarks:</strong> Device Condition အပေါ် မူတည်ပြီး
-                Deduction Price (နုတ်ယူတန်ဖိုး) များ ထပ်မံကွာခြားနိုင်ပါသည်။
-              </div>
+                  <div className="mt-5 rounded-xl border border-[#fed7aa] bg-[#fffbeb] p-3 text-xs leading-relaxed text-[#9a3412]">
+                    <strong className="font-semibold">Remarks:</strong> Device Condition အပေါ် မူတည်ပြီး
+                    Deduction Price (နုတ်ယူတန်ဖိုး) များ ထပ်မံကွာခြားနိုင်ပါသည်။
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Footer */}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   calculateMacEstimate,
   getFirstMissingMacConditionId,
@@ -11,7 +11,7 @@ import {
   type MacEstimate,
   type MacModel,
 } from "@/lib/mac-data";
-import { fetchMacModels } from "@/lib/api";
+import { fetchMacModels, submitEstimate, type EstimateResult } from "@/lib/api";
 import { CategoryNav } from "./CategoryNav";
 import { MacChipsetSelector } from "./MacChipsetSelector";
 import { MacConditionAssessor } from "./MacConditionAssessor";
@@ -27,11 +27,24 @@ export function MacTradeInCalculator() {
   const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<MacModel | null>(null);
+  const [apiEstimate, setApiEstimate] = useState<EstimateResult | null>(null);
   const [conditionAnswers, setConditionAnswers] = useState<MacConditionAnswers>({
     batteryCycles: 200,
   });
   const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (step === 4 && selectedModel) {
+      submitEstimate("mac", selectedModel.id, conditionAnswers).then((res) => {
+        if (res.connected && res.data) {
+          setApiEstimate(res.data);
+        }
+      });
+    } else {
+      setApiEstimate(null);
+    }
+  }, [step, selectedModel, conditionAnswers]);
 
   const loadModels = useCallback(async () => {
     setIsLoading(true);
@@ -120,10 +133,19 @@ export function MacTradeInCalculator() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const estimate: MacEstimate | null =
-    step === 4 && selectedModel
-      ? calculateMacEstimate(selectedModel, conditionAnswers)
-      : null;
+  const estimate: MacEstimate | null = useMemo(() => {
+    if (step !== 4 || !selectedModel) return null;
+    const local = calculateMacEstimate(selectedModel, conditionAnswers);
+    if (apiEstimate?.final_amount) {
+      const finalNum = Math.round(Number(apiEstimate.final_amount));
+      return {
+        ...local,
+        basePrice: local.basePrice || finalNum,
+        finalOffer: finalNum,
+      };
+    }
+    return local;
+  }, [step, selectedModel, conditionAnswers, apiEstimate]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { fetchTerms, type TermsData } from "@/lib/api";
 
 const TERMS_ITEMS = [
   "Trade-in Service များကို iPhone 11 Series မှ စပြီး လုပ်ဆောင်လို့ရနိုင်ပါသည်။ (iPhone 16e, iPhone 17e and iPhone Air မပါဝင်ပါ။)",
@@ -39,6 +40,15 @@ function ScrollIcon({ className }: { className?: string }) {
 
 export function TermsAndConditions() {
   const [isOpen, setIsOpen] = useState(false);
+  const [apiTerms, setApiTerms] = useState<TermsData | null>(null);
+
+  useEffect(() => {
+    fetchTerms("iphone").then((res) => {
+      if (res.connected && res.data) {
+        setApiTerms(res.data);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -93,7 +103,7 @@ export function TermsAndConditions() {
                   id="terms-modal-title"
                   className="text-base font-bold text-[#111827]"
                 >
-                  Terms and Conditions
+                  {apiTerms?.title || "Terms and Conditions"}
                 </h2>
               </div>
 
@@ -120,16 +130,22 @@ export function TermsAndConditions() {
             </div>
 
             <div className="overflow-y-auto px-5 py-5 sm:px-6">
-              <ol className="space-y-3.5 text-[13.5px] leading-[1.7] text-[#1f2937]">
-                {TERMS_ITEMS.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <span className="w-4 shrink-0 font-semibold text-[#7c3aed]">
-                      {index + 1}.
-                    </span>
-                    <span className="flex-1">{item}</span>
-                  </li>
-                ))}
-              </ol>
+              {apiTerms?.body ? (
+                <div className="whitespace-pre-line text-[13.5px] leading-[1.7] text-[#1f2937]">
+                  {apiTerms.body}
+                </div>
+              ) : (
+                <ol className="space-y-3.5 text-[13.5px] leading-[1.7] text-[#1f2937]">
+                  {TERMS_ITEMS.map((item, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <span className="w-4 shrink-0 font-semibold text-[#7c3aed]">
+                        {index + 1}.
+                      </span>
+                      <span className="flex-1">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
               <div className="mt-5 rounded-xl border border-[#fecaca] bg-[#fff5f5] p-4">
                 <p className="text-[13.5px] font-bold text-[#991b1b]">

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   calculateEstimate,
   isConditionComplete,
@@ -10,7 +10,7 @@ import {
   type ConditionQuestionId,
   type IPhoneModel,
 } from "@/lib/trade-in";
-import { fetchIPhoneModels } from "@/lib/api";
+import { fetchIPhoneModels, submitEstimate, type EstimateResult } from "@/lib/api";
 import { CategoryNav } from "./CategoryNav";
 import { ConditionAssessor } from "./ConditionAssessor";
 import { EstimateSummary } from "./EstimateSummary";
@@ -26,10 +26,23 @@ export function TradeInCalculator() {
   const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<IPhoneModel | null>(null);
+  const [apiEstimate, setApiEstimate] = useState<EstimateResult | null>(null);
   const [conditionAnswers, setConditionAnswers] = useState<ConditionAnswers>({
     batteryHealth: 100,
   });
   const [showValidationErrors, setShowValidationErrors] = useState(false);
+
+  useEffect(() => {
+    if (step === 3 && selectedModel) {
+      submitEstimate("iphone", selectedModel.id, conditionAnswers).then((res) => {
+        if (res.connected && res.data) {
+          setApiEstimate(res.data);
+        }
+      });
+    } else {
+      setApiEstimate(null);
+    }
+  }, [step, selectedModel, conditionAnswers]);
 
   const loadModels = useCallback(async () => {
     setIsLoading(true);
@@ -144,10 +157,20 @@ export function TradeInCalculator() {
     setShowAllMobileModels(false);
   }
 
-  const estimate =
-    step === 3 && selectedModel
-      ? calculateEstimate(selectedModel, conditionAnswers)
-      : null;
+  const estimate = useMemo(() => {
+    if (step !== 3 || !selectedModel) return null;
+    const local = calculateEstimate(selectedModel, conditionAnswers);
+    if (apiEstimate?.final_amount) {
+      const finalAmountNum = Math.round(Number(apiEstimate.final_amount));
+      return {
+        ...local,
+        estimatedValue: finalAmountNum,
+        minEstimate: finalAmountNum,
+        maxEstimate: finalAmountNum,
+      };
+    }
+    return local;
+  }, [step, selectedModel, conditionAnswers, apiEstimate]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">

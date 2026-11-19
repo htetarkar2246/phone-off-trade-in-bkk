@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   calculateWatchEstimate,
   getFirstMissingWatchConditionId,
@@ -11,7 +11,7 @@ import {
   type WatchEstimate,
   type WatchModel,
 } from "@/lib/watch-data";
-import { fetchWatchModels } from "@/lib/api";
+import { fetchWatchModels, submitEstimate, type EstimateResult } from "@/lib/api";
 import { CategoryNav } from "./CategoryNav";
 import { Stepper } from "./Stepper";
 import { WatchConditionAssessor } from "./WatchConditionAssessor";
@@ -26,9 +26,22 @@ export function WatchTradeInCalculator() {
   const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<WatchModel | null>(null);
+  const [apiEstimate, setApiEstimate] = useState<EstimateResult | null>(null);
   const [conditionAnswers, setConditionAnswers] =
     useState<WatchConditionAnswers>({ batteryHealth: 100 });
   const [showValidationErrors, setShowValidationErrors] = useState(false);
+
+  useEffect(() => {
+    if (step === 3 && selectedModel) {
+      submitEstimate("watch", selectedModel.id, conditionAnswers).then((res) => {
+        if (res.connected && res.data) {
+          setApiEstimate(res.data);
+        }
+      });
+    } else {
+      setApiEstimate(null);
+    }
+  }, [step, selectedModel, conditionAnswers]);
 
   const loadModels = useCallback(async () => {
     setIsLoading(true);
@@ -114,10 +127,19 @@ export function WatchTradeInCalculator() {
     setSearchQuery("");
   }
 
-  const estimate: WatchEstimate | null =
-    step === 3 && selectedModel
-      ? calculateWatchEstimate(selectedModel, conditionAnswers)
-      : null;
+  const estimate: WatchEstimate | null = useMemo(() => {
+    if (step !== 3 || !selectedModel) return null;
+    const local = calculateWatchEstimate(selectedModel, conditionAnswers);
+    if (apiEstimate?.final_amount) {
+      const finalNum = Math.round(Number(apiEstimate.final_amount));
+      return {
+        ...local,
+        basePrice: local.basePrice || finalNum,
+        finalOffer: finalNum,
+      };
+    }
+    return local;
+  }, [step, selectedModel, conditionAnswers, apiEstimate]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">

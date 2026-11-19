@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { buildBackendApiUrl, getBackendAuthHeaders } from "@/lib/config";
 
 interface PublicDeviceVariantRaw {
   id: string;
@@ -22,67 +23,110 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const category = (searchParams.get("category") || "iphone").toLowerCase();
   const search = searchParams.get("search") || "";
+  const pageParam = searchParams.get("page");
 
-  const backendBaseUrl =
-    process.env.BACKEND_API_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://127.0.0.1:8000/api";
-  
-  // Normalize url
-  const normalizedBase = backendBaseUrl.replace(/\/+$/, "");
-  const targetUrl = new URL(
-    normalizedBase.endsWith("/api")
-      ? `${normalizedBase}/public/devices/`
-      : `${normalizedBase}/api/public/devices/`
-  );
-  targetUrl.searchParams.set("category", category);
-  targetUrl.searchParams.set("page_size", "100");
-  if (search) {
-    targetUrl.searchParams.set("search", search);
-  }
-
-  const headers: HeadersInit = {
-    Accept: "application/json",
-  };
-  const token = process.env.BACKEND_API_TOKEN;
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-    headers["X-Public-Deployment-Key"] = token;
-  }
+  const headers = getBackendAuthHeaders();
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    // If a specific page is requested, fetch that single page
+    if (pageParam) {
+      const targetUrl = new URL(buildBackendApiUrl("devices/"));
+      targetUrl.searchParams.set("category", category);
+      targetUrl.searchParams.set("page", pageParam);
+      if (search) targetUrl.searchParams.set("search", search);
 
-    const response = await fetch(targetUrl.toString(), {
-      headers,
-      signal: controller.signal,
-      cache: "no-store",
-    });
-    clearTimeout(timeoutId);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const res = await fetch(targetUrl.toString(), {
+        headers,
+        signal: controller.signal,
+        cache: "no-store",
+      });
+      clearTimeout(timeoutId);
 
-    if (!response.ok) {
-      return NextResponse.json(
-        {
-          connected: false,
-          error: `Backend API responded with status ${response.status}`,
-          results: [],
-        },
-        { status: 200 }
-      );
+      if (!res.ok) {
+        return NextResponse.json(
+          {
+            connected: false,
+            error: `Backend API responded with HTTP ${res.status}`,
+            results: [],
+          },
+          { status: 200 }
+        );
+      }
+
+      const data = await res.json();
+      const results: PublicDeviceVariantRaw[] = Array.isArray(data.results)
+        ? data.results
+        : Array.isArray(data)
+        ? data
+        : [];
+
+      return NextResponse.json({
+        connected: true,
+        count: data.count ?? results.length,
+        totalPages: data.total_pages ?? 1,
+        page: data.page ?? 1,
+        error: null,
+        results,
+      });
     }
 
-    const data = await response.json();
-    const rawItems: PublicDeviceVariantRaw[] = Array.isArray(data.results)
-      ? data.results
-      : Array.isArray(data)
-      ? data
-      : [];
+    // Otherwise, paginate through all items (up to max 5 pages / 250 items) so selector has complete catalog
+    let allResults: PublicDeviceVariantRaw[] = [];
+    let currentPage = 1;
+    let hasNext = true;
+    let totalCount = 0;
+
+    while (hasNext && currentPage <= 5) {
+      const targetUrl = new URL(buildBackendApiUrl("devices/"));
+      targetUrl.searchParams.set("category", category);
+      targetUrl.searchParams.set("page_size", "50");
+      targetUrl.searchParams.set("page", String(currentPage));
+      if (search) targetUrl.searchParams.set("search", search);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+      const response = await fetch(targetUrl.toString(), {
+        headers,
+        signal: controller.signal,
+        cache: "no-store",
+      });
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        if (currentPage === 1) {
+          return NextResponse.json(
+            {
+              connected: false,
+              error: `Backend API responded with HTTP ${response.status}`,
+              results: [],
+            },
+            { status: 200 }
+          );
+        }
+        break;
+      }
+
+      const data = await response.json();
+      const items: PublicDeviceVariantRaw[] = Array.isArray(data.results)
+        ? data.results
+        : Array.isArray(data)
+        ? data
+        : [];
+
+      allResults = allResults.concat(items);
+      totalCount = data.count || allResults.length;
+      hasNext = Boolean(data.next);
+      currentPage += 1;
+    }
 
     return NextResponse.json({
       connected: true,
+      count: totalCount,
       error: null,
-      results: rawItems,
+      results: allResults,
     });
   } catch (error: unknown) {
     const message =
