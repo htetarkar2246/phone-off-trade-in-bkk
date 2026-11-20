@@ -166,27 +166,18 @@ export function MacTradeInCalculator() {
           <p className="mt-1.5 text-[13px] text-[#6b7280] sm:mt-2 sm:text-[15px]">
             Get an instant estimate for your Mac trade-in value
           </p>
-
-          <div className="mt-5">
-            <CategoryNav />
-          </div>
         </header>
 
-        {/* 4-step Stepper matching iPhone style */}
-        <div className="mt-6 w-full max-w-[900px]">
+        {/* 4-step Stepper matching screenshot */}
+        <div className="mt-6 w-full max-w-[860px]">
           <MacStepper currentStep={step} onStepSelect={setStep} />
-        </div>
-
-        {/* Terms and Conditions Pill */}
-        <div className="mt-4 w-full sm:mt-5">
-          <MacTermsAndConditions />
         </div>
 
         {/* Step 1: Select Chipset */}
         {step === 1 && (
           <section
             aria-label="Select processor chipset"
-            className="mt-6 w-full max-w-[900px] rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+            className="mt-6 w-full max-w-[860px] rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
           >
             <MacChipsetSelector
               selectedChipset={selectedChipset}
@@ -207,7 +198,7 @@ export function MacTradeInCalculator() {
         {step === 2 && (
           <section
             aria-label="Select Mac model"
-            className="mt-6 w-full max-w-[900px] rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+            className="mt-6 w-full max-w-[860px] rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
           >
             <MacModelSelector
               models={models}
@@ -236,7 +227,7 @@ export function MacTradeInCalculator() {
         {step === 3 && selectedModel && (
           <section
             aria-label="Assess Mac condition"
-            className="mt-6 w-full max-w-[900px]"
+            className="mt-6 w-full max-w-[860px]"
           >
             <MacConditionAssessor
               selectedModel={selectedModel}
@@ -251,7 +242,7 @@ export function MacTradeInCalculator() {
         {step === 4 && estimate && (
           <section
             aria-label="Mac trade-in estimate summary"
-            className="mt-6 w-full max-w-[900px]"
+            className="mt-6 w-full max-w-[860px]"
           >
             <MacEstimateSummary
               estimate={estimate}
@@ -264,52 +255,50 @@ export function MacTradeInCalculator() {
             />
           </section>
         )}
+
+        {/* Terms and Conditions Pill & Category Navigation */}
+        <div className="mt-8 flex flex-col items-center gap-4">
+          <MacTermsAndConditions />
+          <CategoryNav />
+        </div>
       </main>
 
-      {/* Sticky Bottom Bar */}
-      <footer className="sticky bottom-0 z-20 border-t border-[#f3f4f6] bg-white/95 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
-        <div className="mx-auto flex w-full max-w-[900px] items-center justify-between px-5 py-3.5 sm:px-6">
-          <button
-            type="button"
-            onClick={handleBack}
-            disabled={step === 1}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-medium text-[#4b5563] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+      {/* Sticky Bottom Bar for steps 1-3 */}
+      {step < 4 && (
+        <footer className="sticky bottom-0 z-20 border-t border-[#f3f4f6] bg-white/95 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
+          <div className="mx-auto flex w-full max-w-[860px] items-center justify-between px-5 py-3.5 sm:px-6">
+            <button
+              type="button"
+              onClick={handleBack}
+              disabled={step === 1}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-medium text-[#4b5563] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <path d="m12 19-7-7 7-7" />
-              <path d="M19 12H5" />
-            </svg>
-            Back
-          </button>
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              Back
+            </button>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={
-              (step === 1 && !canProceedFromStep1) ||
-              (step === 2 && !canProceedFromStep2)
-            }
-            className={
-              step === 4
-                ? "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-gray-50"
-                : "inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45"
-            }
-          >
-            {step === 3
-              ? "Get Estimate"
-              : step === 4
-              ? "Start Over"
-              : "Next"}
-            {step !== 4 && (
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={
+                (step === 1 && !canProceedFromStep1) ||
+                (step === 2 && !canProceedFromStep2)
+              }
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              {step === 3 ? "Get Estimate" : "Next"}
               <svg
                 className="h-4 w-4"
                 viewBox="0 0 24 24"
@@ -323,10 +312,10 @@ export function MacTradeInCalculator() {
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
-            )}
-          </button>
-        </div>
-      </footer>
+            </button>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

@@ -104,9 +104,7 @@ export function WatchTradeInCalculator() {
         setShowValidationErrors(true);
         const firstMissing = getFirstMissingWatchConditionId(conditionAnswers);
         if (firstMissing) {
-          const el =
-            document.getElementById(`condition-${firstMissing}`) ||
-            document.getElementById(firstMissing);
+          const el = document.getElementById(firstMissing);
           if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
             const btn = el.querySelector<HTMLElement>(

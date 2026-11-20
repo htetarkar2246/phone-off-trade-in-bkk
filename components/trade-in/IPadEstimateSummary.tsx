@@ -51,8 +51,6 @@ function TabletIcon({ className }: { className?: string }) {
 }
 
 export function IPadEstimateSummary({ estimate }: IPadEstimateSummaryProps) {
-  const finalValue = estimate.finalOffer ?? estimate.estimatedValue;
-
   return (
     <div className="space-y-5">
       {/* Main Card: Trade-in Estimate */}
@@ -109,88 +107,51 @@ export function IPadEstimateSummary({ estimate }: IPadEstimateSummaryProps) {
             </div>
           </div>
         ) : (
-          <div className="mt-5 rounded-xl border border-[#f1f2f4] bg-[#fafafa]/70 px-5 py-6 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-3.5 py-1 text-[10.5px] font-bold tracking-wider text-white uppercase">
-              <svg
-                className="h-3 w-3"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-              BEST OFFER
-            </span>
-
-            <div className="font-display mt-3 text-3xl font-bold tracking-tight text-[#111827] sm:text-[36px]">
-              {formatMmk(finalValue)}
-            </div>
-            <p className="mt-1 text-xs font-medium text-[#6b7280]">
-              Instant Trade-in Value
-            </p>
-
-            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-4 text-[11.5px] text-[#4b5563]">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircleIcon className="h-3.5 w-3.5 text-[#7c3aed]" />
-                Competitive Price
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircleIcon className="h-3.5 w-3.5 text-[#7c3aed]" />
-                Market Value
-              </span>
-            </div>
-
-            {estimate.totalDeductions > 0 && (
-              <div className="mt-3 border-t border-[#e5e7eb] pt-2.5 text-xs text-[#6b7280]">
-                Base Value: {formatMmk(estimate.basePrice)} • Deductions:{" "}
-                <span className="font-semibold text-rose-600">
-                  −{formatMmk(estimate.totalDeductions)}
+          <>
+            {/* Valuation Box */}
+            <div className="mt-5 rounded-xl border border-[#f1f2f4] bg-[#fafafa]/70 px-5 py-6 text-center">
+              <p className="text-xs font-semibold text-[#6b7280]">
+                Estimated Trade-in Value
+              </p>
+              <p className="font-display mt-1 text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
+                {formatMmk(estimate.estimatedValue)}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-[#6b7280]">
+                <span>Base Value: {formatMmk(estimate.basePrice)}</span>
+                <span>•</span>
+                <span>
+                  Total Deductions:{" "}
+                  <strong className="text-rose-600">
+                    -{formatMmk(estimate.totalDeductions)}
+                  </strong>
                 </span>
+                {estimate.totalDeductions >= estimate.model.maxDeduction && (
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                    Capped
+                  </span>
+                )}
               </div>
-            )}
-          </div>
+            </div>
+          </>
         )}
       </div>
 
-      {/* Card 2: Why Customers Choose Us */}
+      {/* Card 2: Why Choose Us */}
       <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-7">
-        <div className="text-center">
-          <div className="inline-flex items-center justify-center gap-2">
-            <svg
-              className="h-5 w-5 text-[#7c3aed]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+        <h3 className="font-display text-sm font-bold text-[#111827] sm:text-base">
+          Why Trade-in with Us?
+        </h3>
+        <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {WHY_CHOOSE_US.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2 text-xs text-[#4b5563]"
             >
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            <h3 className="font-display text-lg font-bold text-[#111827] sm:text-xl">
-              Why Customers Choose Us
-            </h3>
-          </div>
-          <p className="mt-1.5 text-xs text-[#6b7280] sm:text-[13.5px]">
-            Experience the most competitive and reliable iPad trade-in service in Myanmar
-          </p>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-[#f1f2f4] bg-[#fafafa]/70 p-5 sm:p-6">
-          <ul className="grid grid-cols-1 gap-4 text-xs text-[#374151] sm:grid-cols-2 sm:text-[13px]">
-            {WHY_CHOOSE_US.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2.5">
-                <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#7c3aed]" />
-                <span className="leading-relaxed">{benefit}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+              <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#7c3aed]" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

@@ -31,7 +31,6 @@ export interface WatchEstimateItem {
 export interface WatchEstimate {
   model: WatchModel;
   estimatedValue: number;
-  finalOffer?: number;
   basePrice: number;
   totalDeductions: number;
   cappedDeductions: number;
