@@ -86,8 +86,8 @@ function QuestionCard({
               onClick={() => onSelect(option.value)}
               className={`w-full cursor-pointer rounded-xl border px-4 py-3 text-left transition ${
                 isSelected
-                  ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.24)]"
-                  : "border-[#e5e7eb] bg-white text-[#111827] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
+                  ? "border-[#c23800] bg-gradient-to-r from-[#b83700] via-[#fe4e00] to-[#d94200] text-white shadow-[0_2px_8px_rgba(254,78,0,0.24)]"
+                  : "border-[#e5e7eb] bg-white text-[#111827] hover:border-[#fe4e00]/40 hover:bg-[#fff4ee]"
               }`}
             >
               <div className="text-[13px] font-bold">{option.label}</div>
@@ -134,7 +134,7 @@ export function ConditionAssessor({
             {selectedModel.label}
           </p>
         </div>
-        <span className="rounded-full bg-[#faf5ff] px-3 py-1 text-xs font-semibold text-[#5b21b6] border border-[#e9d5ff]">
+        <span className="rounded-full bg-[#fff4ee] px-3 py-1 text-xs font-semibold text-[#d94200] border border-[#ffd6c2]">
           Step 2 of 3
         </span>
       </div>
@@ -206,7 +206,7 @@ export function ConditionAssessor({
                 }
               }}
               aria-label="Battery Health percentage"
-              className="w-16 rounded-lg border border-[#e5e7eb] bg-white px-2.5 py-1 text-sm font-bold text-[#111827] focus:border-[#5b21b6] focus:outline-none"
+              className="w-16 rounded-lg border border-[#e5e7eb] bg-white px-2.5 py-1 text-sm font-bold text-[#111827] focus:border-[#d94200] focus:outline-none"
             />
           </div>
           <span className="text-sm font-semibold text-[#6b7280]">%</span>
@@ -219,7 +219,7 @@ export function ConditionAssessor({
           value={Math.max(50, battery)}
           onChange={(event) => onChangeBattery(Number(event.target.value))}
           aria-label="Battery Health slider"
-          className="mt-3 w-full accent-[#4c1d95]"
+          className="mt-3 w-full accent-[#fe4e00]"
         />
 
         <div className="mt-3 flex items-center justify-between rounded-xl border border-[#f1f2f4] bg-[#fafafa] px-4 py-2.5 text-xs">
@@ -287,7 +287,7 @@ export function ConditionAssessor({
           <ul className="mt-2 grid grid-cols-1 gap-1.5 text-[11.5px] text-[#6b7280] sm:grid-cols-2">
             {DEVICE_FUNCTION_CHECKS.map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-[#7c3aed]" />
+                <span className="h-1 w-1 rounded-full bg-[#fe4e00]" />
                 <span>{item}</span>
               </li>
             ))}

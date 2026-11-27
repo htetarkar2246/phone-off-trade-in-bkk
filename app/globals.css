@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #111827;
+  --brand-primary: #fe4e00;
+  --brand-primary-hover: #d94200;
+  --brand-primary-deep: #b83700;
+  --brand-dark: #0c0c0c;
+  --brand-tint: #fff4ee;
+  --brand-border: #ffd6c2;
+  --brand-ring: #ff8c5a;
 }
 
 @theme inline {

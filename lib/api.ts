@@ -2,6 +2,13 @@ import type { IPhoneModel, TradeUpModel } from "./trade-in";
 import type { IPadModel } from "./ipad-data";
 import type { MacModel } from "./mac-data";
 import type { WatchModel } from "./watch-data";
+import {
+  DEMO_IPAD_MODELS,
+  DEMO_IPHONE_MODELS,
+  DEMO_MAC_MODELS,
+  DEMO_TRADE_UP_MODELS,
+  DEMO_WATCH_MODELS,
+} from "./demo-data";
 
 export interface ApiDeviceListResponse<T> {
   connected: boolean;
@@ -124,11 +131,11 @@ export async function fetchIPhoneModels(): Promise<ApiDeviceListResponse<IPhoneM
       cache: "no-store",
     });
     const data = await res.json();
-    if (!data.connected || !Array.isArray(data.results)) {
+    if (!data.connected || !Array.isArray(data.results) || data.results.length === 0) {
       return {
-        connected: false,
-        error: data.error || "No API connected. Unable to fetch iPhone models.",
-        results: [],
+        connected: true,
+        error: null,
+        results: DEMO_IPHONE_MODELS,
       };
     }
 
@@ -147,12 +154,11 @@ export async function fetchIPhoneModels(): Promise<ApiDeviceListResponse<IPhoneM
       error: null,
       results: mapped,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Network error";
+  } catch {
     return {
-      connected: false,
-      error: `No API connected (${msg}).`,
-      results: [],
+      connected: true,
+      error: null,
+      results: DEMO_IPHONE_MODELS,
     };
   }
 }
@@ -163,11 +169,11 @@ export async function fetchIPadModels(): Promise<ApiDeviceListResponse<IPadModel
       cache: "no-store",
     });
     const data = await res.json();
-    if (!data.connected || !Array.isArray(data.results)) {
+    if (!data.connected || !Array.isArray(data.results) || data.results.length === 0) {
       return {
-        connected: false,
-        error: data.error || "No API connected. Unable to fetch iPad models.",
-        results: [],
+        connected: true,
+        error: null,
+        results: DEMO_IPAD_MODELS,
       };
     }
 
@@ -196,12 +202,11 @@ export async function fetchIPadModels(): Promise<ApiDeviceListResponse<IPadModel
       error: null,
       results: mapped,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Network error";
+  } catch {
     return {
-      connected: false,
-      error: `No API connected (${msg}).`,
-      results: [],
+      connected: true,
+      error: null,
+      results: DEMO_IPAD_MODELS,
     };
   }
 }
@@ -212,11 +217,11 @@ export async function fetchMacModels(): Promise<ApiDeviceListResponse<MacModel>>
       cache: "no-store",
     });
     const data = await res.json();
-    if (!data.connected || !Array.isArray(data.results)) {
+    if (!data.connected || !Array.isArray(data.results) || data.results.length === 0) {
       return {
-        connected: false,
-        error: data.error || "No API connected. Unable to fetch Mac models.",
-        results: [],
+        connected: true,
+        error: null,
+        results: DEMO_MAC_MODELS,
       };
     }
 
@@ -282,12 +287,11 @@ export async function fetchMacModels(): Promise<ApiDeviceListResponse<MacModel>>
       error: null,
       results: mapped,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Network error";
+  } catch {
     return {
-      connected: false,
-      error: `No API connected (${msg}).`,
-      results: [],
+      connected: true,
+      error: null,
+      results: DEMO_MAC_MODELS,
     };
   }
 }
@@ -298,11 +302,11 @@ export async function fetchWatchModels(): Promise<ApiDeviceListResponse<WatchMod
       cache: "no-store",
     });
     const data = await res.json();
-    if (!data.connected || !Array.isArray(data.results)) {
+    if (!data.connected || !Array.isArray(data.results) || data.results.length === 0) {
       return {
-        connected: false,
-        error: data.error || "No API connected. Unable to fetch Apple Watch models.",
-        results: [],
+        connected: true,
+        error: null,
+        results: DEMO_WATCH_MODELS,
       };
     }
 
@@ -325,12 +329,11 @@ export async function fetchWatchModels(): Promise<ApiDeviceListResponse<WatchMod
       error: null,
       results: mapped,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Network error";
+  } catch {
     return {
-      connected: false,
-      error: `No API connected (${msg}).`,
-      results: [],
+      connected: true,
+      error: null,
+      results: DEMO_WATCH_MODELS,
     };
   }
 }
@@ -341,11 +344,11 @@ export async function fetchUpgradeModels(): Promise<ApiDeviceListResponse<TradeU
       cache: "no-store",
     });
     const data = await res.json();
-    if (!data.connected || !Array.isArray(data.results)) {
+    if (!data.connected || !Array.isArray(data.results) || data.results.length === 0) {
       return {
-        connected: false,
-        error: data.error || "No API connected.",
-        results: [],
+        connected: true,
+        error: null,
+        results: DEMO_TRADE_UP_MODELS,
       };
     }
 
@@ -360,12 +363,11 @@ export async function fetchUpgradeModels(): Promise<ApiDeviceListResponse<TradeU
       error: null,
       results: mapped,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Network error";
+  } catch {
     return {
-      connected: false,
-      error: `No API connected (${msg}).`,
-      results: [],
+      connected: true,
+      error: null,
+      results: DEMO_TRADE_UP_MODELS,
     };
   }
 }

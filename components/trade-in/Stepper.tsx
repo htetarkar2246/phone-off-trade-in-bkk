@@ -48,9 +48,9 @@ export function Stepper({ currentStep, onStepSelect }: StepperProps) {
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
                     isActive
-                      ? "bg-gradient-to-br from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white ring-3 ring-[#c084fc]/45"
+                      ? "bg-gradient-to-br from-[#b83700] via-[#fe4e00] to-[#d94200] text-white ring-3 ring-[#ff8c5a]/45"
                       : isCompleted
-                        ? "bg-gradient-to-br from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white"
+                        ? "bg-gradient-to-br from-[#b83700] via-[#fe4e00] to-[#d94200] text-white"
                         : "bg-[#e5e7eb] text-[#6b7280]"
                   }`}
                 >
@@ -90,7 +90,7 @@ export function Stepper({ currentStep, onStepSelect }: StepperProps) {
 
       <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
         <div
-          className={`h-full rounded-full bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#5b21b6] transition-all duration-300 ${PROGRESS_WIDTH[currentStep]}`}
+          className={`h-full rounded-full bg-gradient-to-r from-[#b83700] via-[#fe4e00] to-[#d94200] transition-all duration-300 ${PROGRESS_WIDTH[currentStep]}`}
         />
       </div>
     </nav>

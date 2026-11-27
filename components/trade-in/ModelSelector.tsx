@@ -8,13 +8,14 @@ interface ModelSelectorProps {
   models: IPhoneModel[];
   searchQuery: string;
   selectedModelId: string | null;
-  showAllMobile: boolean;
+  showAllMobile?: boolean;
   isLoading?: boolean;
   apiError?: string | null;
   onRetry?: () => void;
   onSearchChange: (query: string) => void;
   onSelectModel: (model: IPhoneModel) => void;
-  onToggleShowAllMobile: () => void;
+  onToggleShowAllMobile?: () => void;
+  onResetSearch?: () => void;
 }
 
 export function ModelSelector({
@@ -48,7 +49,7 @@ export function ModelSelector({
       {/* Loading state */}
       {isLoading ? (
         <div className="py-12 text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#5b21b6] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#d94200] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
           <p className="mt-4 text-sm font-medium text-[#6b7280]">
             Connecting to API and loading models...
           </p>
@@ -127,7 +128,7 @@ export function ModelSelector({
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search iPhone models..."
               aria-label="Search iPhone models"
-              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/15"
+              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#d94200] focus:outline-none focus:ring-2 focus:ring-[#d94200]/15"
             />
             {searchQuery && (
               <button
@@ -149,7 +150,7 @@ export function ModelSelector({
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
-                className="mt-3 text-sm font-semibold text-[#5b21b6] hover:underline"
+                className="mt-3 text-sm font-semibold text-[#d94200] hover:underline"
               >
                 Reset search
               </button>
@@ -176,8 +177,8 @@ export function ModelSelector({
                     onClick={() => onSelectModel(model)}
                     className={`${hideOnMobile ? "hidden sm:block" : "block"} cursor-pointer rounded-xl border px-4 py-3 text-center text-[13px] font-bold transition ${
                       isSelected
-                        ? "border-[#3b0764] bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] text-white shadow-[0_2px_8px_rgba(76,29,149,0.28)]"
-                        : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#7c3aed]/40 hover:bg-[#faf5ff]"
+                        ? "border-[#c23800] bg-gradient-to-r from-[#b83700] via-[#fe4e00] to-[#d94200] text-white shadow-[0_2px_8px_rgba(254,78,0,0.28)]"
+                        : "border-[#e5e7eb] bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#fe4e00]/40 hover:bg-[#fff4ee]"
                     }`}
                   >
                     {model.label}
@@ -193,7 +194,7 @@ export function ModelSelector({
                 type="button"
                 onClick={onToggleShowAllMobile}
                 aria-expanded={showAllMobile}
-                className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#e9d5ff] bg-[#faf5ff] px-4 py-3 text-[13px] font-semibold text-[#5b21b6] transition hover:bg-[#f3e8ff] active:scale-[0.99]"
+                className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#ffd6c2] bg-[#fff4ee] px-4 py-3 text-[13px] font-semibold text-[#d94200] transition hover:bg-[#ffe8dc] active:scale-[0.99]"
               >
                 <span>
                   {showAllMobile

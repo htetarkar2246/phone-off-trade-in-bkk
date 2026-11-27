@@ -117,8 +117,15 @@ const a03Octagon = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "XtraSure/iSure",
-  description: "Get an instant estimate for your iPhone trade-in value.",
+  title: "Phone OFF | Trade-in Calculator",
+  description: "Buy, Sell, Trade, Repair. Get an instant estimate for your device trade-in value.",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

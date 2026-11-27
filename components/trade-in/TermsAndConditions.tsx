@@ -75,9 +75,9 @@ export function TermsAndConditions() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e9d5ff] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] shadow-[0_1px_4px_rgba(124,58,237,0.08)] transition hover:border-[#c084fc] hover:bg-[#faf5ff]/60"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#ffd6c2] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] shadow-[0_1px_4px_rgba(254,78,0,0.08)] transition hover:border-[#ff8c5a] hover:bg-[#fff4ee]/60"
         >
-          <ScrollIcon className="h-4 w-4 text-[#8b5cf6]" />
+          <ScrollIcon className="h-4 w-4 text-[#fe4e00]" />
           <span>Terms and Conditions</span>
         </button>
       </div>
@@ -96,7 +96,7 @@ export function TermsAndConditions() {
           >
             <div className="flex items-center justify-between border-b border-[#f1f2f4] px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4c1d95] to-[#1e1b4b] text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#fe4e00] to-[#0c0c0c] text-white">
                   <ScrollIcon className="h-4 w-4" />
                 </span>
                 <h2
@@ -138,7 +138,7 @@ export function TermsAndConditions() {
                 <ol className="space-y-3.5 text-[13.5px] leading-[1.7] text-[#1f2937]">
                   {TERMS_ITEMS.map((item, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <span className="w-4 shrink-0 font-semibold text-[#7c3aed]">
+                      <span className="w-4 shrink-0 font-semibold text-[#fe4e00]">
                         {index + 1}.
                       </span>
                       <span className="flex-1">{item}</span>
@@ -164,7 +164,7 @@ export function TermsAndConditions() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#6d28d9] py-3 text-sm font-semibold text-white shadow-md transition hover:opacity-95"
+                className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-gradient-to-r from-[#b83700] via-[#fe4e00] to-[#ea4800] py-3 text-sm font-semibold text-white shadow-md transition hover:opacity-95"
               >
                 I Understand (နားလည်ပါပြီ)
               </button>

@@ -91,20 +91,20 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
       <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-7">
         <div className="flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] sm:text-sm">
-            <PhoneIcon className="h-4 w-4 text-[#7c3aed]" />
+            <PhoneIcon className="h-4 w-4 text-[#fe4e00]" />
             <span>Trade-in Estimate</span>
           </div>
 
           <h2 className="font-display mt-3 text-lg font-bold text-[#111827] sm:text-xl">
             {estimate.model.series}
           </h2>
-          <span className="mt-1 inline-flex items-center rounded-md border border-[#e9d5ff] bg-[#faf5ff] px-2.5 py-0.5 text-[11px] font-bold text-[#6d28d9]">
+          <span className="mt-1 inline-flex items-center rounded-md border border-[#ffd6c2] bg-[#fff4ee] px-2.5 py-0.5 text-[11px] font-bold text-[#ea4800]">
             {estimate.model.storage}
           </span>
         </div>
 
         <div className="mt-5 rounded-xl border border-[#f1f2f4] bg-[#fafafa]/70 px-5 py-6 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#240a47] via-[#4c1d95] to-[#2e1065] px-3.5 py-1 text-[10.5px] font-bold tracking-wider text-white uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#b83700] via-[#fe4e00] to-[#d94200] px-3.5 py-1 text-[10.5px] font-bold tracking-wider text-white uppercase">
             <svg
               className="h-3 w-3"
               viewBox="0 0 24 24"
@@ -129,11 +129,11 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
 
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-4 text-[11.5px] text-[#4b5563]">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircleIcon className="h-3.5 w-3.5 text-[#7c3aed]" />
+              <CheckCircleIcon className="h-3.5 w-3.5 text-[#fe4e00]" />
               Competitive Price
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircleIcon className="h-3.5 w-3.5 text-[#7c3aed]" />
+              <CheckCircleIcon className="h-3.5 w-3.5 text-[#fe4e00]" />
               Market Value
             </span>
           </div>
@@ -143,7 +143,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
       {/* Card 2: New iPhone. Choosen By You. */}
       <div className="rounded-2xl border border-[#e5e7eb] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-8 sm:py-7">
         <div className="flex items-center justify-center gap-1.5 text-center text-sm font-bold text-[#111827] sm:text-[15px]">
-          <PhoneIcon className="h-4 w-4 text-[#7c3aed]" />
+          <PhoneIcon className="h-4 w-4 text-[#fe4e00]" />
           <h3 className="font-display">New iPhone. Choosen By You.</h3>
         </div>
 
@@ -176,7 +176,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
               }}
               placeholder="Search and select iPhone model..."
               aria-label="Search and select new iPhone model"
-              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#5b21b6] focus:outline-none focus:ring-2 focus:ring-[#5b21b6]/15"
+              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-[#9ca3af] transition focus:border-[#d94200] focus:outline-none focus:ring-2 focus:ring-[#d94200]/15"
             />
             <button
               type="button"
@@ -239,7 +239,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
                           }}
                           className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left text-xs sm:text-[13px] transition ${
                             isSelected
-                              ? "bg-[#faf5ff] font-bold text-[#4c1d95]"
+                              ? "bg-[#fff4ee] font-bold text-[#fe4e00]"
                               : "text-[#111827] hover:bg-gray-50"
                           }`}
                         >
@@ -258,7 +258,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
         </div>
 
         {selectedTradeUp && topUpDifference !== null && (
-          <div className="mt-4 rounded-xl border border-[#e9d5ff] bg-[#faf5ff]/60 p-4 text-xs sm:text-[13px]">
+          <div className="mt-4 rounded-xl border border-[#ffd6c2] bg-[#fff4ee]/60 p-4 text-xs sm:text-[13px]">
             <div className="flex items-center justify-between gap-4 text-[#4b5563]">
               <span>Selected: {selectedTradeUp.label}</span>
               <span className="font-semibold text-[#111827]">
@@ -271,9 +271,9 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
                 − {formatMmk(estimate.estimatedValue)}
               </span>
             </div>
-            <div className="mt-2.5 flex items-center justify-between gap-4 border-t border-[#e9d5ff] pt-2.5 font-bold text-[#111827]">
+            <div className="mt-2.5 flex items-center justify-between gap-4 border-t border-[#ffd6c2] pt-2.5 font-bold text-[#111827]">
               <span>Estimated Top-Up Amount</span>
-              <span className="font-display text-base text-[#4c1d95]">
+              <span className="font-display text-base text-[#fe4e00]">
                 {formatMmk(topUpDifference)}
               </span>
             </div>
@@ -286,7 +286,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
         <div className="text-center">
           <div className="inline-flex items-center justify-center gap-2">
             <svg
-              className="h-5 w-5 text-[#7c3aed]"
+              className="h-5 w-5 text-[#fe4e00]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -311,7 +311,7 @@ export function EstimateSummary({ estimate }: EstimateSummaryProps) {
           <ul className="grid grid-cols-1 gap-4 text-xs text-[#374151] sm:grid-cols-2 sm:text-[13px]">
             {WHY_CHOOSE_US.map((benefit) => (
               <li key={benefit} className="flex items-start gap-2.5">
-                <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#7c3aed]" />
+                <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#fe4e00]" />
                 <span className="leading-relaxed">{benefit}</span>
               </li>
             ))}
